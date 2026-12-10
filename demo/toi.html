@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Арман и Дана - приглашение на той (демо)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e6;--card:#fffaf0;--ink:#2b2a26;--muted:#746e61;--green:#17463b;--gold:#b08a3e;--line:#e6d9bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.65 Montserrat,Arial,sans-serif}
+.page{max-width:480px;margin:0 auto;background:var(--card);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.08)}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid rgba(231,205,146,.6);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#e7cd92;font:600 12px Montserrat,Arial,sans-serif;padding:7px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#e7cd92;color:var(--green)}
+header{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px 44px;background:var(--green);color:#f7ecd4}
+header::before{content:"";position:absolute;inset:56px 14px 14px;border:1px solid rgba(231,205,146,.45);border-radius:200px 200px 8px 8px;pointer-events:none}
+.kicker{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:#e7cd92;max-width:260px}
+h1{font-size:62px;line-height:1.05;margin:22px 0}
+h1 span{display:block;font-style:italic;font-weight:500;color:#e7cd92;font-size:40px;margin:4px 0}
+.date{font-size:14px;max-width:260px}
+.orn{width:120px;color:#e7cd92;margin:18px auto}
+section{padding:42px 26px;text-align:center;border-bottom:1px solid var(--line)}
+section .orn{color:var(--gold);margin:0 auto 14px;width:90px}
+h2{font-size:31px;line-height:1.2;color:var(--green);margin-bottom:14px}
+.hosts{margin-top:18px;color:var(--muted)}
+.hosts b{display:block;color:var(--ink);font:600 22px "Cormorant Garamond",Georgia,serif}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.timer div{background:var(--green);color:#f7ecd4;border-radius:12px;padding:12px 2px}
+.timer b{display:block;font:600 32px/1.1 "Cormorant Garamond",Georgia,serif}
+.timer small{font-size:11px;color:#e7cd92}
+.program{list-style:none;text-align:left;max-width:300px;margin:0 auto}
+.program li{display:flex;gap:18px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.program li:last-child{border:0}
+.program b{color:var(--gold);min-width:48px}
+#map{display:block;height:230px;border-radius:14px;margin:18px 0 14px;overflow:hidden}
+#map svg{display:block;width:100%;height:100%}
+.btn{display:block;width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:15px;font:600 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6}
+form{text-align:left}
+label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
+input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;font:400 16px Montserrat,Arial,sans-serif;color:var(--ink)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice input{position:absolute;opacity:0}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;border:1.5px solid var(--green);color:var(--green);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;padding:6px}
+.choice input:checked+span{background:var(--green);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--gold)}
+form .btn{margin-top:18px}
+#status{margin-top:12px;text-align:center;font-weight:600;color:var(--green)}
+#status.err{color:#a3361f}
+footer{padding:26px;text-align:center;font-size:12px;color:var(--muted)}
+.ai{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:8px}
+header .ai{border-color:rgba(231,205,146,.45);color:#e7cd92;font-size:11px;margin:20px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!--
+  ДЕМО. Все имена, адрес и дата вымышленные.
+  Под клиента меняются три блока в <script>: EVENT, T.ru и T.kz.
+  КАЗАХСКИЙ ТЕКСТ (T.kz) НАПИСАН ИИ - ПРОВЕРИТЬ НОСИТЕЛЕМ.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 120 30">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M60 25V14C60 6 48 3 44 9s2 13 8 9c4-3 1-8-3-6"/>
+      <path d="M60 14C60 6 72 3 76 9s-2 13-8 9c-4-3-1-8 3-6"/>
+      <path d="M2 17h30M88 17h30"/>
+    </g>
+    <circle cx="37" cy="17" r="2" fill="currentColor"/><circle cx="83" cy="17" r="2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="page">
+<header>
+  <div class="lang" role="group" aria-label="Язык / Тіл">
+    <button type="button" data-lang="kz">ҚАЗ</button>
+    <button type="button" data-lang="ru">РУС</button>
+  </div>
+  <p class="kicker" data-t="kicker"></p>
+  <svg class="orn" height="30"><use href="#orn"/></svg>
+  <h1><b data-t="name1"></b><span data-t="and"></span><b data-t="name2"></b></h1>
+  <p class="date" data-t="date"></p>
+  <p class="ai" data-t="aiShort"></p>
+</header>
+
+<section id="invite">
+  <svg class="orn" height="24" viewBox="0 0 120 30"><use href="#orn"/></svg>
+  <h2 data-t="dear"></h2>
+  <p data-t="text"></p>
+  <p class="hosts"><span data-t="hostsLabel"></span><b data-t="hosts"></b></p>
+</section>
+
+<section id="countdown">
+  <h2 data-t="until"></h2>
+  <div class="timer" id="timer">
+    <div><b id="d">0</b><small data-t="days"></small></div>
+    <div><b id="h">0</b><small data-t="hours"></small></div>
+    <div><b id="m">0</b><small data-t="mins"></small></div>
+    <div><b id="s">0</b><small data-t="secs"></small></div>
+  </div>
+  <p id="started" data-t="started" hidden></p>
+</section>
+
+<section id="programme">
+  <h2 data-t="programTitle"></h2>
+  <ul class="program" id="program"></ul>
+</section>
+
+<section id="place">
+  <h2 data-t="placeTitle"></h2>
+  <p><b data-t="venue"></b><br><span data-t="address"></span></p>
+  <a id="map" target="_blank" rel="noopener" aria-label="2ГИС">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="230" fill="#ece6d6"/>
+      <g fill="#d5dfc4"><rect x="22" y="22" width="92" height="56" rx="8"/><rect x="288" y="150" width="96" height="60" rx="8"/></g>
+      <g fill="#ddd4bf"><rect x="140" y="24" width="48" height="60" rx="4"/><rect x="288" y="28" width="80" height="52" rx="4"/><rect x="30" y="150" width="76" height="52" rx="4"/><rect x="146" y="156" width="70" height="48" rx="4"/></g>
+      <g stroke="#fff" fill="none"><path d="M-10 132H410" stroke-width="22"/><path d="M252 -10V240" stroke-width="18"/><path d="M126 -10V240M-10 96H126" stroke-width="8"/></g>
+      <ellipse cx="200" cy="116" rx="13" ry="4" fill="rgba(0,0,0,.18)"/>
+      <path d="M200 114c-4-12-20-22-20-38a20 20 0 1 1 40 0c0 16-16 26-20 38z" fill="#17463b"/>
+      <circle cx="200" cy="76" r="7" fill="#e7cd92"/>
+    </svg>
+  </a>
+  <a class="btn" id="mapLink" target="_blank" rel="noopener" data-t="openMap"></a>
+</section>
+
+<section id="rsvp">
+  <h2 data-t="rsvpTitle"></h2>
+  <p data-t="rsvpBefore"></p>
+  <form id="form">
+    <label class="f" for="name" data-t="yourName"></label>
+    <input type="text" id="name" name="name" maxlength="80" required autocomplete="name">
+    <div class="choice">
+      <label><input type="radio" name="attend" value="Приду" required><span data-t="yes"></span></label>
+      <label><input type="radio" name="attend" value="Не приду"><span data-t="no"></span></label>
+    </div>
+    <div id="countWrap">
+      <label class="f" for="count" data-t="howMany"></label>
+      <input type="number" id="count" name="count" min="1" max="10" value="1" inputmode="numeric">
+    </div>
+    <label class="f" for="wish" data-t="wish"></label>
+    <textarea id="wish" name="wish" rows="2" maxlength="300"></textarea>
+    <button class="btn" id="send" data-t="send"></button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <p class="ai" data-t="ai"></p>
+  <p data-t="demo"></p>
+  <p id="kzNote" hidden>Казахский текст: проверить носителем.</p>
+</footer>
+</div>
+
+<script>
+const EVENT = {
+  date: "2027-06-19T18:00:00+05:00",
+  lat: 52.2873,
+  lon: 76.9674,
+  // Адрес веб-приложения Google Apps Script (заканчивается на /exec). Пусто = демо-режим.
+  scriptUrl: ""
+};
+
+const T = {
+  ru: {
+    kicker: "Приглашение на свадебный той",
+    name1: "Арман", and: "и", name2: "Дана",
+    date: "19 июня 2027 года, суббота, начало в 18:00",
+    aiShort: "Сделано с помощью ИИ",
+    dear: "Дорогие родные и друзья!",
+    text: "Приглашаем вас разделить с нами радость и стать почётными гостями на свадебном тое наших детей Армана и Даны.",
+    hostsLabel: "С уважением, хозяева тоя",
+    hosts: "Серик и Гульнар",
+    until: "До тоя осталось",
+    days: "дней", hours: "часов", mins: "минут", secs: "секунд",
+    started: "Той уже начался!",
+    programTitle: "Программа вечера",
+    program: [["17:30","Встреча гостей"],["18:00","Начало тоя"],["19:00","Беташар"],["21:00","Танцы и игры"]],
+    placeTitle: "Где празднуем",
+    venue: "Ресторан «Шаңырақ Холл»",
+    address: "Павлодар, ул. Вымышленная, 10",
+    openMap: "Открыть в 2ГИС",
+    rsvpTitle: "Вы придёте?",
+    rsvpBefore: "Пожалуйста, ответьте до 1 июня.",
+    yourName: "Ваше имя и фамилия",
+    yes: "Приду", no: "Не смогу прийти",
+    howMany: "Сколько вас будет, вместе с вами?",
+    wish: "Пожелание (не обязательно)",
+    send: "Отправить ответ",
+    sending: "Отправляем...",
+    ok: "Спасибо! Ваш ответ записан.",
+    demoOk: "Это демо: ответ никуда не отправлен. На вашем сайте он попадёт в таблицу.",
+    fail: "Не отправилось. Проверьте интернет и попробуйте ещё раз.",
+    ai: "Сделано с помощью ИИ",
+    demo: "Демо-пример: имена, дата и адрес вымышленные."
+  },
+  kz: { // ПРОВЕРИТЬ НОСИТЕЛЕМ
+    kicker: "Үйлену тойына шақыру",
+    name1: "Арман", and: "мен", name2: "Дана",
+    date: "2027 жылғы 19 маусым, сенбі, сағат 18:00",
+    aiShort: "ЖИ көмегімен жасалды",
+    dear: "Құрметті ағайын-туыс, дос-жаран!",
+    text: "Сіздерді балаларымыз Арман мен Дананың үйлену тойына арналған салтанатты дастарханымыздың қадірлі қонағы болуға шақырамыз.",
+    hostsLabel: "Ізгі ниетпен, той иелері",
+    hosts: "Серік пен Гүлнар",
+    until: "Тойға дейін",
+    days: "күн", hours: "сағат", mins: "минут", secs: "секунд",
+    started: "Той басталды!",
+    programTitle: "Той бағдарламасы",
+    program: [["17:30","Қонақтарды қарсы алу"],["18:00","Тойдың басталуы"],["19:00","Беташар"],["21:00","Би мен ойындар"]],
+    placeTitle: "Тойдың өтетін орны",
+    venue: "«Шаңырақ Холл» мейрамханасы",
+    address: "Павлодар қ., Вымышленная көшесі, 10",
+    openMap: "2ГИС-те ашу",
+    rsvpTitle: "Тойға келесіз бе?",
+    rsvpBefore: "1 маусымға дейін жауап беруіңізді сұраймыз.",
+    yourName: "Аты-жөніңіз",
+    yes: "Келемін", no: "Келе алмаймын",
+    howMany: "Өзіңізбен бірге неше адам боласыз?",
+    wish: "Тілегіңіз (міндетті емес)",
+    send: "Жауап жіберу",
+    sending: "Жіберіліп жатыр...",
+    ok: "Рақмет! Жауабыңыз қабылданды.",
+    demoOk: "Бұл демо: жауап ешқайда жіберілмеді. Сіздің сайтыңызда ол кестеге түседі.",
+    fail: "Жіберілмеді. Интернетті тексеріп, қайта көріңіз.",
+    ai: "Жасанды интеллект көмегімен жасалды",
+    demo: "Демо-үлгі: есімдер, күні мен мекенжайы ойдан алынған."
+  }
+};
+
+const $ = id => document.getElementById(id);
+let lang = new URLSearchParams(location.search).get("lang") === "kz" ? "kz" : "ru";
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l === "kz" ? "kk" : "ru";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[l][el.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  $("program").replaceChildren(...T[l].program.map(([time, what]) => {
+    const li = document.createElement("li"), b = document.createElement("b");
+    b.textContent = time; li.append(b, what); return li;
+  }));
+  $("kzNote").hidden = l !== "kz";
+  $("status").textContent = "";
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+setLang(lang);
+
+function tick(){
+  let left = Math.floor((new Date(EVENT.date) - Date.now()) / 1000);
+  if (left <= 0){ $("timer").hidden = true; $("started").hidden = false; return; }
+  $("d").textContent = Math.floor(left / 86400);
+  $("h").textContent = Math.floor(left % 86400 / 3600);
+  $("m").textContent = Math.floor(left % 3600 / 60);
+  $("s").textContent = left % 60;
+}
+tick(); setInterval(tick, 1000);
+
+// Схема на странице нарисованная; настоящая карта 2ГИС открывается по нажатию.
+$("mapLink").href = $("map").href = `https://2gis.kz/pavlodar/geo/${EVENT.lon}%2C${EVENT.lat}`;
+
+const form = $("form");
+form.addEventListener("change", () => {
+  $("countWrap").hidden = form.attend.value === "Не приду";
+});
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = $("status");
+  status.className = "";
+  if (!EVENT.scriptUrl){ status.textContent = T[lang].demoOk; return; }
+  const data = new URLSearchParams(new FormData(form));
+  if (data.get("attend") === "Не приду") data.set("count", "0");
+  data.set("lang", lang);
+  $("send").disabled = true;
+  status.textContent = T[lang].sending;
+  try{
+    const res = await fetch(EVENT.scriptUrl, { method: "POST", body: data });
+    if (!(await res.json()).ok) throw new Error("not ok");
+    status.textContent = T[lang].ok;
+    form.reset(); $("countWrap").hidden = false;
+  }catch(err){
+    status.className = "err";
+    status.textContent = T[lang].fail;
+  }
+  $("send").disabled = false;
+});
+</script></body>
+</html>
