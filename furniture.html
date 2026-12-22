@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мебель на заказ - калькулятор цены</title>
+<meta name="description" content="Узнайте ориентир цены на мебель на заказ за 30 секунд. Точный расчёт после замера.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мебель на заказ - калькулятор цены">
+<meta property="og:description" content="Выберите изделие, материал и размеры - ориентир цены сразу на экране.">
+<meta name="theme-color" content="#FBFBFD">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Cpath d='M9 7h14v17H9zM16 7v17M9 24v2M23 24v2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+
+<style>
+/* ---------- Основа ---------- */
+:root {
+  --bg: #FBFBFD;
+  --card: #FFFFFF;
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --line: rgba(0, 0, 0, .06);
+  --fill: #F1F1F4;
+  --wa: #117A3D;
+  --wa-icon: #25D366;
+  --warn: #A33A12;
+  --r-lg: 24px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 12px 32px rgba(0, 0, 0, .05);
+  --gutter: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ol, fieldset, legend { margin: 0; padding: 0; }
+ol { list-style: none; }
+fieldset { min-width: 0; border: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+svg { display: block; flex: none; }
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+}
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
+h1, h2 { font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(30px, 8.4vw, 56px); line-height: 1.08; }
+h2 { font-size: clamp(26px, 7vw, 40px); line-height: 1.12; }
+.lead { margin-top: 10px; color: var(--muted); font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+
+/* ---------- Нажатия и фокус ---------- */
+.tap { transition: transform .35s var(--ease), background-color .25s, border-color .25s, box-shadow .25s, color .25s; }
+.tap:active { transform: scale(.97); transition-duration: .1s; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Шапка ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.brand { min-width: 0; line-height: 1.25; }
+.brand b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.brand span { color: var(--muted); font-size: 13px; }
+.top-wa {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  min-height: 44px; padding: 0 15px 0 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 99px;
+  font-size: 15px; font-weight: 500;
+}
+.top-wa svg { width: 19px; height: 19px; fill: var(--wa-icon); }
+
+/* ---------- Экран 1 ---------- */
+.hero { padding: 12px 0 8px; }
+
+/* Переключатель со скользящей плашкой: --n вариантов, --i активный */
+.seg {
+  position: relative; display: grid; grid-template-columns: repeat(var(--n, 2), 1fr);
+  padding: 4px; background: #EDEDF0; border-radius: 14px; isolation: isolate;
+}
+.seg::before {
+  content: ""; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 4px;
+  width: calc((100% - 8px) / var(--n, 2));
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 3px 10px rgba(0, 0, 0, .08);
+  transform: translateX(calc(100% * var(--i, 0)));
+  transition: transform .45s var(--ease);
+}
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.seg .opt {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 8px; border-radius: 10px;
+  color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: -.01em; text-align: center;
+}
+.seg .opt.on { color: var(--ink); }
+.seg.off { opacity: .5; }
+.seg.off .opt, .seg.off input { cursor: default; }
+
+.hero .seg { margin-top: 18px; }
+
+.items { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
+.items .opt {
+  grid-column: span 3; min-height: 104px; padding: 14px 8px 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+  font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-align: center;
+  animation: pop .5s var(--ease) backwards;
+}
+.items[data-count="5"] .opt:nth-child(-n+3) { grid-column: span 2; }
+.items .opt svg { width: 42px; height: 42px; color: var(--muted); transition: color .25s; }
+.items .opt.on, .mats .opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.items .opt.on svg { color: var(--ink); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* ---------- Экран 2 ---------- */
+.calc { display: grid; gap: 44px; padding-top: 44px; }
+.calc > * { min-width: 0; }
+.params h2 { margin-bottom: 20px; }
+.group + .group { margin-top: 28px; }
+.group legend, .label { display: block; margin-bottom: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+.note { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+.mats { display: grid; gap: 10px; }
+.mats .opt {
+  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.mats b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.mats small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.swatch { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); }
+
+.sizes { padding: 6px 16px; }
+.size { padding: 14px 0 8px; }
+.size + .size { border-top: 1px solid var(--line); }
+.size-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.size-head label { font-size: 16px; font-weight: 500; }
+.size-head label small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.size-head label small.bad { color: var(--warn); }
+.num {
+  display: flex; align-items: center; gap: 4px; flex: none;
+  height: 44px; padding: 0 12px; background: var(--fill); border-radius: var(--r-sm);
+  color: var(--muted); font-size: 15px; cursor: text;
+}
+.num:focus-within { outline: 2px solid var(--ink); }
+.num input {
+  width: 3.2ch; padding: 0; border: 0; outline: 0; background: none;
+  color: var(--ink); font-size: 18px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;
+}
+input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 6px;
+  background: linear-gradient(to right, var(--ink) var(--p, 50%), #E3E3E8 var(--p, 50%));
+}
+input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: #E3E3E8; }
+input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px;
+  background: #fff; border: .5px solid rgba(0, 0, 0, .08); border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2); transition: transform .3s var(--ease);
+}
+input[type=range]::-moz-range-thumb {
+  width: 28px; height: 28px; background: #fff; border: .5px solid rgba(0, 0, 0, .08); border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type=range]:focus-visible { outline: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink); }
+input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips .opt {
+  display: flex; align-items: center; min-height: 44px; padding: 0 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 99px; font-size: 15px; font-weight: 500;
+}
+.chips .opt.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- Экран 3 ---------- */
+.result { padding: 24px 20px 20px; box-shadow: var(--shadow); }
+.result h2 { color: var(--muted); font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+.price {
+  margin-top: 6px; font-size: clamp(27px, 8vw, 44px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.price.long { font-size: clamp(22px, 6.5vw, 38px); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tags span { padding: 6px 11px; background: var(--fill); border-radius: 9px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.fields { display: grid; gap: 14px; margin-top: 20px; }
+.fields label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.fields label i { color: var(--muted); font-style: normal; font-weight: 400; }
+.fields input, .fields textarea {
+  display: block; width: 100%; min-height: 48px; padding: 12px 14px;
+  background: var(--bg); border: 1px solid rgba(0, 0, 0, .12); border-radius: var(--r-sm);
+  font-size: 16px; line-height: 1.4; -webkit-appearance: none; appearance: none;
+}
+.fields textarea { min-height: 76px; resize: vertical; }
+.fields ::placeholder { color: #75757B; opacity: 1; }
+.fields input:focus, .fields textarea:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 10px 20px; border: 0; border-radius: 16px; cursor: pointer;
+  background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; text-align: center;
+}
+.btn svg { width: 22px; height: 22px; fill: currentColor; }
+.btn-wa { margin-top: 18px; padding: 10px 12px; background: var(--wa); font-size: clamp(15px, 4.2vw, 17px); }
+
+/* ---------- Закреплённая плашка ---------- */
+.bar {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+  background: rgba(251, 251, 253, .95); border-top: 1px solid var(--line);
+  padding: 10px max(var(--gutter), env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transform: translateY(110%); visibility: hidden;
+  transition: transform .45s var(--ease), visibility 0s .45s;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar { background: rgba(251, 251, 253, .8); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+}
+.bar.show { transform: none; visibility: visible; transition-delay: 0s; }
+.typing .bar { transform: translateY(110%); visibility: hidden; }
+.bar small { display: block; color: var(--muted); font-size: 13px; line-height: 1.3; }
+.bar b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar b.long { font-size: 16px; }
+.bar .btn { flex: none; min-height: 46px; padding: 0 18px; border-radius: 14px; font-size: 16px; }
+
+/* ---------- Экран 4 ---------- */
+.about { padding-top: 64px; }
+.bento { display: grid; gap: 12px; margin-top: 20px; }
+.tile { padding: 22px 20px; }
+.tile h3, .shot h3 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.tile p { margin-top: 8px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+.tile-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tile-dark p { color: #B4B4BA; }
+.steps { display: grid; gap: 16px; margin-top: 18px; }
+.steps li { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; }
+.steps i {
+  grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px;
+  background: var(--fill); border-radius: 50%; font-style: normal; font-size: 15px; font-weight: 600;
+}
+.steps b { font-weight: 600; line-height: 32px; }
+.steps span { grid-column: 2; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shot {
+  position: relative; overflow: hidden; min-height: 168px; padding: 16px;
+  display: flex; align-items: flex-end; border-radius: var(--r-lg);
+}
+.shot:first-child { grid-column: 1 / -1; min-height: 200px; }
+.shot h3 { position: relative; font-size: 17px; }
+.shot svg { position: absolute; top: 16px; left: 16px; width: 34px; height: 34px; opacity: .55; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot.photo { color: #fff; }
+.shot.photo svg { display: none; }
+.shot.photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); }
+.shot.photo h3 { z-index: 1; }
+.sketch {
+  display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 560px;
+  margin: 24px auto 0; padding: 14px 18px; min-height: 54px;
+  border: 1px solid rgba(0, 0, 0, .14); border-radius: 16px; font-size: 16px; font-weight: 500; line-height: 1.35;
+}
+.sketch svg { width: 22px; height: 22px; fill: var(--wa-icon); }
+footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: center; text-wrap: balance; }
+
+/* ---------- Появление секций ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); }
+.js .reveal.in { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+
+/* ---------- Наведение только там, где есть мышь ---------- */
+@media (hover: hover) {
+  .items .opt:not(.on):hover, .mats .opt:not(.on):hover, .chips .opt:not(.on):hover, .top-wa:hover, .sketch:hover { border-color: rgba(0, 0, 0, .28); }
+  .btn:hover { background: #38383B; }
+  .btn-wa:hover { background: #0D6532; }
+}
+
+/* ---------- Десктоп ---------- */
+@media (min-width: 700px) {
+  :root { --gutter: 28px; }
+  .top { padding: 20px 0; }
+  .hero { padding-top: 36px; text-align: center; }
+  .hero .seg { max-width: 420px; margin: 30px auto 0; }
+  .lead { font-size: 20px; }
+  .items, .items[data-count] { display: flex; margin-top: 20px; }
+  .items .opt { flex: 1; min-height: 136px; font-size: 16px; }
+  .items .opt svg { width: 52px; height: 52px; }
+  .mats { grid-template-columns: repeat(3, 1fr); }
+  .mats .opt { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .sizes { padding: 8px 22px; }
+  .shots { grid-template-columns: repeat(3, 1fr); }
+  .shot, .shot:first-child { grid-column: auto; min-height: 240px; padding: 20px; }
+  .tile { padding: 28px; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .steps li { display: block; }
+  .steps b { display: block; margin-top: 12px; line-height: 1.3; }
+  .steps span { display: block; margin-top: 4px; }
+}
+@media (min-width: 960px) {
+  body { padding-bottom: 24px; }
+  .bar { display: none; }
+  .calc { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; padding-top: 64px; align-items: start; }
+  .result { position: sticky; top: 24px; padding: 28px; }
+  .price { font-size: 35px; }
+  .price.long { font-size: 28px; }
+  .about { padding-top: 96px; }
+  .bento { grid-template-columns: 7fr 5fr; gap: 16px; margin-top: 28px; }
+  .bento .wide { grid-column: 1 / -1; }
+  .shots { gap: 16px; }
+  .tile h3 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .tap:active { transform: none; }
+}
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b id="brandName"></b><span id="brandCity"></span></div>
+    <a class="top-wa tap" id="topWa" href="#"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  </header>
+
+  <main>
+    <!-- Экран 1: старт калькулятора -->
+    <section class="hero">
+      <h1>Узнайте ориентир цены на мебель за 30 секунд</h1>
+      <p class="lead">Выберите параметры - точный расчёт после замера</p>
+      <div class="seg" id="categories" role="radiogroup" aria-label="Для кого мебель"></div>
+      <div class="items" id="items" role="radiogroup" aria-label="Изделие"></div>
+    </section>
+
+    <div class="calc">
+      <!-- Экран 2: параметры -->
+      <section class="params reveal" aria-labelledby="paramsTitle">
+        <h2 id="paramsTitle">Настройте под себя</h2>
+
+        <fieldset class="group">
+          <legend>Материал</legend>
+          <div class="mats" id="materials"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Фурнитура</legend>
+          <div class="seg" id="hardware"></div>
+          <p class="note" id="hardwareNote" hidden></p>
+        </fieldset>
+
+        <div class="group">
+          <span class="label">Размеры</span>
+          <div class="card sizes" id="sizes"></div>
+        </div>
+
+        <fieldset class="group">
+          <legend>Город</legend>
+          <div class="chips" id="cities"></div>
+          <p class="note" id="cityNote" hidden></p>
+        </fieldset>
+      </section>
+
+      <!-- Экран 3: результат -->
+      <section class="card result reveal" id="result" aria-labelledby="resultTitle">
+        <h2 id="resultTitle">Ориентир цены</h2>
+        <div class="price" id="price" aria-hidden="true"></div>
+        <p class="sr" id="priceLive" aria-live="polite"></p>
+        <p class="note">Ориентировочная вилка до замера. Не является офертой - итог зависит от проекта, фурнитуры и монтажа.</p>
+        <div class="tags" id="tags"></div>
+
+        <div class="fields">
+          <div>
+            <label for="name">Ваше имя <i>- необязательно</i></label>
+            <input id="name" type="text" maxlength="60" autocomplete="given-name" enterkeyhint="done">
+          </div>
+          <div>
+            <label for="comment">Комментарий <i>- необязательно</i></label>
+            <textarea id="comment" rows="2" maxlength="400" placeholder="Цвет, угол, подсветка"></textarea>
+          </div>
+        </div>
+        <a class="btn btn-wa tap" id="sendWa" href="#"><svg aria-hidden="true"><use href="#wa"/></svg>Отправить расчёт в WhatsApp</a>
+      </section>
+    </div>
+
+    <!-- Экран 4: о производстве -->
+    <section class="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="reveal">Кто сделает вашу мебель</h2>
+      <div class="bento">
+        <article class="card tile tile-dark reveal"><h3 id="prodTitle"></h3><p id="prodText"></p></article>
+        <article class="card tile reveal"><h3 id="clientsTitle"></h3><p id="clientsText"></p></article>
+        <article class="card tile wide reveal"><h3>Четыре понятных этапа</h3><ol class="steps" id="steps"></ol></article>
+        <div class="shots wide reveal" id="shots"></div>
+      </div>
+      <a class="sketch tap reveal" id="sketchWa" href="#"><svg aria-hidden="true"><use href="#wa"/></svg><span>Есть готовый эскиз или фото? Отправить сразу в WhatsApp</span></a>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+</div>
+
+<div class="bar" id="bar">
+  <div aria-hidden="true"><small>Ориентир цены</small><b id="barPrice"></b></div>
+  <button class="btn tap" id="toResult" type="button">К заявке</button>
+</div>
+
+<noscript><p style="padding:16px;text-align:center">Для расчёта цены включите JavaScript в браузере.</p></noscript>
+
+<script>
+/* ==================================================================
+   CONFIG - всё, что меняется под конкретный цех. Ниже этого объекта
+   ничего править не нужно (кроме <title> и og-тегов в начале файла).
+   ================================================================== */
+const CONFIG = {
+  companyName: "Мебель на заказ - Павлодар",
+  cityDefault: "Павлодар",          // должен совпадать с name одного из cities
+  cityIn: "в Павлодаре",            // для фразы "Собственное производство в ..."
+  whatsappPhone: "77000000000",     // только цифры, с кодом страны 7
+
+  // Строка внизу страницы. Для реального цеха поставить "".
+  demoNote: "Демонстрационная версия: цены, контакты и описание цеха условные",
+
+  cities: [
+    { name: "Павлодар",     k: 1.0 },
+    { name: "Астана",       k: 1.15 },
+    { name: "Алматы",       k: 1.2 },
+    { name: "Другой город", k: 1.15, note: "Доставку и выезд в ваш город посчитаем отдельно, напишите город в комментарии." }
+  ],
+
+  materials: [
+    { name: "ЛДСП",          k: 1.0,  text: "Практичный бюджет",              swatch: "linear-gradient(135deg, #EFE9E0, #DDD3C5)" },
+    { name: "МДФ",           k: 1.35, text: "Ровные фасады и цвет",           swatch: "linear-gradient(135deg, #C9D3CF, #9FB0AA)" },
+    { name: "Массив дерева", k: 1.95, text: "Премиум и натуральная текстура", swatch: "repeating-linear-gradient(97deg, #B98A5E 0 5px, #AD7D51 5px 8px, #C2956A 8px 14px)" }
+  ],
+
+  hardware: [
+    { name: "Стандарт",      k: 1.0 },
+    { name: "С доводчиками", k: 1.18 }
+  ],
+
+  rangeSpread: 0.14,   // вилка: -14% / +14% от расчётной цены
+  roundTo: 5000,       // округление границ вилки, ₸
+
+  /* Цена изделия в ЛДСП, стандартной фурнитуре, город с коэф. 1.0:
+       base + front * (Ш x В) + top * (Ш x Г) + side * (В x Г), площади в м2.
+     base  - работа и мелочи, которые не зависят от размера, ₸
+     front - цена м2 фасада, top - м2 столешницы/полок, side - м2 боковин
+     w/h/d: [по умолчанию, минимум, максимум] в см
+     labels        - свои подписи размеров (необязательно)
+     noSoftClose   - доводчики к изделию не ставятся, текст объясняет почему */
+  items: [
+    { id: "business", name: "Для бизнеса", list: [
+      { name: "Витрина",        icon: "showcase",  w: [100, 40, 300], h: [200, 80, 260], d: [40, 25, 80],
+        price: { base: 35000, front: 45000, top: 40000, side: 30000 } },
+      { name: "Стойка ресепшн", icon: "reception", w: [180, 80, 500], h: [110, 75, 130], d: [60, 40, 120],
+        price: { base: 40000, front: 50000, top: 45000, side: 35000 } },
+      { name: "Стеллаж",        icon: "shelf",     w: [120, 40, 400], h: [200, 60, 300], d: [40, 20, 80],
+        price: { base: 15000, front: 18000, top: 25000, side: 20000 },
+        noSoftClose: "У стеллажа нет дверей и ящиков, доводчики не нужны." },
+      { name: "Офисный стол",   icon: "desk",      w: [140, 80, 300], h: [75, 60, 120],  d: [70, 50, 120],
+        price: { base: 20000, front: 12000, top: 35000, side: 10000 } }
+    ] },
+    { id: "home", name: "Для дома", list: [
+      { name: "Шкаф",    icon: "wardrobe", w: [180, 50, 500], h: [240, 120, 300], d: [60, 35, 80],
+        price: { base: 30000, front: 38000, top: 25000, side: 22000 } },
+      { name: "Комод",   icon: "dresser",  w: [100, 40, 240], h: [85, 50, 140],   d: [45, 30, 65],
+        price: { base: 20000, front: 60000, top: 30000, side: 25000 } },
+      { name: "Тумба",   icon: "cabinet",  w: [50, 30, 200],  h: [55, 30, 100],   d: [40, 25, 65],
+        price: { base: 14000, front: 55000, top: 25000, side: 20000 } },
+      { name: "Кровать", icon: "bed",      w: [160, 80, 220], h: [100, 40, 160],  d: [200, 160, 220],
+        labels: { h: "Высота изголовья", d: "Длина" },
+        price: { base: 45000, front: 25000, top: 22000, side: 5000 } },
+      { name: "Стол",    icon: "table",    w: [120, 60, 300], h: [75, 45, 110],   d: [80, 50, 140],
+        price: { base: 22000, front: 10000, top: 38000, side: 8000 },
+        noSoftClose: "У стола нет дверей и ящиков, доводчики не нужны." }
+    ] }
+  ],
+
+  about: {
+    production: "Раскрой, кромление и сборка - в своём цехе. Контролируем сами, без посредников.",
+    clientsTitle: "Для бизнеса и для дома",
+    clients: "Витрины, ресепшн, офисы, квартиры. Договор, ИП/ТОО, закрывающие документы.",
+    steps: [
+      ["Расчёт", "Прикидываете цену здесь и пишете нам"],
+      ["Замер", "Снимаем размеры, согласуем материалы и точную цену"],
+      ["Производство", "Раскрой, кромление и сборка в цехе"],
+      ["Доставка и монтаж", "Привозим и собираем на месте"]
+    ]
+  },
+
+  // url: ссылка на фото или путь к файлу рядом с index.html ("photo1.jpg").
+  // Пока url пустой (или фото не загрузилось) - показывается градиент.
+  photos: [
+    { title: "Цех и раскрой",       icon: "saw",       url: "", gradient: "linear-gradient(150deg, #F3F3F6, #D3D6DC)" },
+    { title: "Коммерческая мебель", icon: "reception", url: "", gradient: "linear-gradient(150deg, #EEF2F0, #C4D0CB)" },
+    { title: "Мебель для дома",     icon: "wardrobe",  url: "", gradient: "linear-gradient(150deg, #F6F1EA, #DCCDBA)" }
+  ]
+};
+
+/* ---------- Иконки (линейные, 48x48) ---------- */
+const ICONS = {
+  showcase:  '<rect x="11" y="5" width="26" height="38" rx="2"/><path d="M11 15h26M11 25h26M11 35h26M30 8.5l-3 3M33.5 18.5l-3 3"/>',
+  reception: '<path d="M4 21h40M7 21v20h34V21M12 21v-7h24v7M16 28v6M24 28v6M32 28v6"/>',
+  shelf:     '<path d="M9 5v38M39 5v38M9 9h30M9 20h30M9 31h30M9 40h30M15 20v-7M19 20v-7M23 20v-5M33 31v-6h-6v6"/>',
+  desk:      '<path d="M4 15h40M8 15v26M27 15v19h13M40 15v26M27 24.5h13M32 20h3M32 29.500h3"/>',
+  wardrobe:  '<rect x="8" y="5" width="32" height="35" rx="2"/><path d="M24 5v35M20.500 21v5M27.500 21v5M12 40v3M36 40v3"/>',
+  dresser:   '<rect x="6" y="11" width="36" height="27" rx="2"/><path d="M6 20h36M6 29h36M21 15.500h6M21 24.500h6M21 33.500h6M10 38v4M38 38v4"/>',
+  cabinet:   '<rect x="11" y="12" width="26" height="24" rx="2"/><path d="M11 24h26M21.500 18h5M21.500 30h5M15 36v6M33 36v6"/>',
+  bed:       '<path d="M6 41V13a4 4 0 014-4h28a4 4 0 014 4v28M6 36h36M6 26h36M11 26v-4a2 2 0 012-2h7a2 2 0 012 2v4M26 26v-4a2 2 0 012-2h7a2 2 0 012 2v4"/>',
+  table:     '<path d="M4 16h40M9 16v25M39 16v25M9 22h30"/>',
+  saw:       '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="3"/><path d="M24 11V6l5 5.500M37 24h5l-5.500 5M24 37v5l-5-5.500M11 24H6l5.500-5"/>'
+};
+const icon = id => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] || ""}</svg>`;
+
+/* ---------- Утилиты ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const money = (n, space = "\u00A0") => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, space);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const DIMS = [["w", "Ширина"], ["h", "Высота"], ["d", "Глубина"]];
+
+/* ---------- Состояние ---------- */
+const state = {
+  category: CONFIG.items[0],
+  item: CONFIG.items[0].list[0],
+  size: { w: 0, h: 0, d: 0 },
+  material: CONFIG.materials[0],
+  hardware: CONFIG.hardware[0],
+  city: CONFIG.cities.find(c => c.name === CONFIG.cityDefault) || CONFIG.cities[0]
+};
+const dimLabel = key => (state.item.labels && state.item.labels[key]) || DIMS.find(d => d[0] === key)[1];
+// Доводчики не удорожают изделие, на которое их не ставят
+const activeHardware = () => state.item.noSoftClose ? CONFIG.hardware[0] : state.hardware;
+
+/* ---------- Расчёт ---------- */
+function calcRange() {
+  const { base, front, top, side } = state.item.price;
+  const w = state.size.w / 100, h = state.size.h / 100, d = state.size.d / 100;
+  const price = (base + front * w * h + top * w * d + side * h * d)
+    * state.material.k * activeHardware().k * state.city.k;
+  const step = CONFIG.roundTo;
+  const lo = Math.max(step, Math.round(price * (1 - CONFIG.rangeSpread) / step) * step);
+  const hi = Math.max(lo + step, Math.round(price * (1 + CONFIG.rangeSpread) / step) * step);
+  return { lo, hi };
+}
+const rangeText = (r, space) => `${money(r.lo, space)} - ${money(r.hi, space)}${space || "\u00A0"}₸`;
+
+/* ---------- WhatsApp ---------- */
+// Убираем половинки эмодзи: на них encodeURIComponent падает с ошибкой
+const safeText = s => Array.from(s).filter(c => !(c.length === 1 && /[\uD800-\uDFFF]/.test(c))).join("");
+const waLink = text => `https://wa.me/${String(CONFIG.whatsappPhone).replace(/\D/g, "")}?text=${encodeURIComponent(safeText(text))}`;
+
+function buildMessage() {
+  const s = state.size;
+  const name = $("name").value.replace(/\s+/g, " ").trim();
+  const comment = $("comment").value.replace(/\n{2,}/g, "\n").trim();
+  const lines = [
+    "Здравствуйте! Хочу заказать мебель, посчитал(а) ориентир на сайте.",
+    "",
+    `Изделие: ${state.item.name} (${state.category.name.toLowerCase()})`,
+    ...DIMS.map(([k]) => `${dimLabel(k)}: ${s[k]} см`),
+    `Материал: ${state.material.name}`
+  ];
+  if (!state.item.noSoftClose) lines.push(`Фурнитура: ${state.hardware.name}`);
+  lines.push(`Город: ${state.city.name}`, "", `Ориентир цены: ${rangeText(calcRange(), " ")}`);
+  if (name || comment) lines.push("");
+  if (name) lines.push(`Имя: ${name}`);
+  if (comment) lines.push(`Комментарий: ${comment}`);
+  return lines.join("\n");
+}
+const updateLink = () => { $("sendWa").href = waLink(buildMessage()); };
+
+/* ---------- Плавная смена цифр ---------- */
+const shown = { lo: 0, hi: 0 };
+let frame = 0, liveTimer = 0;
+
+function paintPrice(r) {
+  const long = r.hi >= 1000000;
+  for (const id of ["price", "barPrice"]) {
+    $(id).textContent = rangeText(r);
+    $(id).classList.toggle("long", long);
+  }
+}
+function animatePrice(target, instant) {
+  cancelAnimationFrame(frame);
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => { $("priceLive").textContent = `Ориентир цены: ${rangeText(target)}`; }, 700);
+
+  const finish = () => { Object.assign(shown, target); paintPrice(target); };
+  if (instant || reduceMotion.matches || document.hidden) return finish();
+
+  const from = { ...shown }, start = performance.now(), duration = 480;
+  const tick = now => {
+    const t = clamp((now - start) / duration, 0, 1);
+    if (t === 1) return finish();
+    const e = 1 - Math.pow(1 - t, 4);
+    shown.lo = from.lo + (target.lo - from.lo) * e;
+    shown.hi = from.hi + (target.hi - from.hi) * e;
+    paintPrice({ lo: Math.round(shown.lo / 1000) * 1000, hi: Math.round(shown.hi / 1000) * 1000 });
+    frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+
+/* ---------- Обновление итога ---------- */
+function update(instant) {
+  const s = state.size;
+  animatePrice(calcRange(), instant === true);
+  const tags = [state.item.name, `${s.w} × ${s.h} × ${s.d} см`, state.material.name];
+  if (!state.item.noSoftClose) tags.push(state.hardware.name);
+  tags.push(state.city.name);
+  $("tags").innerHTML = tags.map(t => `<span>${esc(t)}</span>`).join("");
+  $("cityNote").hidden = !state.city.note;
+  $("cityNote").textContent = state.city.note || "";
+  updateLink();
+}
+
+/* ---------- Группы выбора (настоящие radio: работают с клавиатуры) ---------- */
+function radioGroup(id, options, selected, inner, onPick) {
+  const box = $(id);
+  box.innerHTML = options.map((o, i) =>
+    `<label class="opt tap"><input type="radio" name="${id}" value="${i}">${inner(o)}</label>`).join("");
+  const labels = [...box.children];
+  const mark = index => {
+    labels.forEach((l, i) => { l.classList.toggle("on", i === index); l.firstChild.checked = i === index; });
+    box.style.setProperty("--i", index);
+  };
+  box.style.setProperty("--n", options.length);
+  box.dataset.count = options.length;
+  mark(Math.max(0, options.indexOf(selected)));
+  box.onchange = e => { const i = Number(e.target.value); mark(i); onPick(options[i]); };
+}
+const plain = o => `<span>${esc(o.name)}</span>`;
+
+function renderItems() {
+  radioGroup("items", state.category.list, state.item,
+    o => `${icon(o.icon)}<span>${esc(o.name)}</span>`, setItem);
+}
+function setItem(item, instant) {
+  state.item = item;
+  for (const [k] of DIMS) {
+    const [def, min, max] = item[k];
+    state.size[k] = def;
+    $(`${k}Label`).textContent = dimLabel(k);
+    $(`${k}Hint`).textContent = `от ${min} до ${max} см`;
+    const range = $(`${k}Range`);
+    range.min = min; range.max = max;
+    range.setAttribute("aria-label", dimLabel(k) + ", см");
+    showSize(k);
+  }
+  const off = item.noSoftClose || "";
+  $("hardware").classList.toggle("off", !!off);
+  $("hardware").querySelectorAll("input").forEach(i => { i.disabled = !!off; });
+  $("hardwareNote").hidden = !off;
+  $("hardwareNote").textContent = off;
+  update(instant);
+}
+
+/* ---------- Размеры: ползунок и поле всегда показывают одно значение ---------- */
+function showSize(k, skipInput) {
+  const v = state.size[k], [, min, max] = state.item[k], range = $(`${k}Range`);
+  range.value = v;
+  range.style.setProperty("--p", `${(v - min) / (max - min) * 100}%`);
+  if (!skipInput) $(`${k}Num`).value = v;
+  $(`${k}Hint`).classList.remove("bad");
+}
+function renderSizes() {
+  $("sizes").innerHTML = DIMS.map(([k]) => `
+    <div class="size">
+      <div class="size-head">
+        <label for="${k}Num"><span id="${k}Label"></span><small id="${k}Hint"></small></label>
+        <label class="num"><input id="${k}Num" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" aria-describedby="${k}Hint">см</label>
+      </div>
+      <input id="${k}Range" type="range" step="1">
+    </div>`).join("");
+
+  for (const [k] of DIMS) {
+    const num = $(`${k}Num`);
+    $(`${k}Range`).addEventListener("input", e => {
+      state.size[k] = Number(e.target.value);
+      showSize(k);
+      update();
+    });
+    // Пока человек печатает, поле не трогаем: "2" на пути к "240" - не ошибка
+    num.addEventListener("input", () => {
+      num.value = num.value.replace(/\D/g, "");
+      const [, min, max] = state.item[k], v = Number(num.value);
+      if (num.value && v >= min && v <= max) {
+        state.size[k] = v;
+        showSize(k, true);
+        update();
+      } else {
+        $(`${k}Hint`).classList.add("bad");
+      }
+    });
+    num.addEventListener("focus", () => num.select());
+    // Вышел из поля: пустое возвращаем, лишнее прижимаем к границе
+    num.addEventListener("blur", () => {
+      const [, min, max] = state.item[k];
+      if (num.value) state.size[k] = clamp(Number(num.value), min, max);
+      showSize(k);
+      update();
+    });
+    num.addEventListener("keydown", e => { if (e.key === "Enter") num.blur(); });
+  }
+}
+
+/* ---------- Статичные блоки из CONFIG ---------- */
+function renderStatic() {
+  const { companyName, cityDefault, about } = CONFIG;
+  document.title = `${companyName} - калькулятор цены`;
+  // "Мебель на заказ - Павлодар" + строка города: не повторяем город дважды
+  const suffix = ` - ${cityDefault}`;
+  $("brandName").textContent = companyName.endsWith(suffix) ? companyName.slice(0, -suffix.length) : companyName;
+  $("brandCity").textContent = cityDefault;
+
+  $("topWa").href = waLink("Здравствуйте! Пишу с сайта, интересует мебель на заказ.");
+  $("sketchWa").href = waLink("Здравствуйте! Есть готовый эскиз или фото мебели, хочу узнать цену. Пришлю следующим сообщением.");
+
+  $("prodTitle").textContent = `Собственное производство ${CONFIG.cityIn}`;
+  $("prodText").textContent = about.production;
+  $("clientsTitle").textContent = about.clientsTitle;
+  $("clientsText").textContent = about.clients;
+  $("steps").innerHTML = about.steps.map(([t, d], i) =>
+    `<li><i aria-hidden="true">${i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+
+  for (const p of CONFIG.photos) {
+    const el = document.createElement("article");
+    el.className = "shot";
+    el.style.background = p.gradient;
+    el.innerHTML = `${icon(p.icon)}<h3>${esc(p.title)}</h3>`;
+    if (p.url) {
+      const img = new Image();
+      img.alt = p.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onload = () => el.classList.add("photo");
+      img.onerror = () => img.remove();
+      img.src = p.url;
+      el.prepend(img);
+    }
+    $("shots").append(el);
+  }
+  $("footer").textContent = CONFIG.demoNote || companyName;
+}
+
+/* ---------- Появление секций и нижняя плашка ---------- */
+function initScroll() {
+  const bar = $("bar"), result = $("result");
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -5% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
+
+    new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting),
+      { rootMargin: "0px 0px -90px 0px" }).observe(result);
+  } else {
+    bar.classList.add("show");
+  }
+  // offsetTop не зависит от сдвига анимации появления, поэтому прокрутка точная
+  $("toResult").addEventListener("click", () =>
+    window.scrollTo({ top: result.offsetTop - 16, behavior: reduceMotion.matches ? "auto" : "smooth" }));
+
+  // Открыта клавиатура - плашка не должна закрывать поле ввода
+  const isField = el => el.matches("input[type=text], textarea");
+  document.addEventListener("focusin", e => document.body.classList.toggle("typing", isField(e.target)));
+  document.addEventListener("focusout", () => document.body.classList.remove("typing"));
+}
+
+/* ---------- Старт ---------- */
+renderStatic();
+renderSizes();
+radioGroup("categories", CONFIG.items, state.category, plain, category => {
+  state.category = category;
+  state.item = category.list[0];
+  renderItems();
+  setItem(state.item);
+});
+radioGroup("materials", CONFIG.materials, state.material,
+  o => `<span class="swatch" style="background:${esc(o.swatch)}"></span><span><b>${esc(o.name)}</b><small>${esc(o.text)}</small></span>`,
+  o => { state.material = o; update(); });
+radioGroup("hardware", CONFIG.hardware, state.hardware, plain, o => { state.hardware = o; update(); });
+radioGroup("cities", CONFIG.cities, state.city, plain, o => { state.city = o; update(); });
+renderItems();
+setItem(state.item, true);
+$("name").addEventListener("input", updateLink);
+$("comment").addEventListener("input", updateLink);
+initScroll();
+
+// На компьютере WhatsApp открываем в новой вкладке, в WebView Instagram - в той же
+if (window.matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+}
+// Без этого iOS не показывает эффект нажатия (:active)
+document.addEventListener("touchstart", () => {}, { passive: true });
+</script>
+</body>
+</html>
