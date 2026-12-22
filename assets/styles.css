@@ -465,6 +465,12 @@ section { padding-block: clamp(88px, 11vw, 156px); }
 .cmp-no svg { color: #ff6961; }
 .cmp-yes { background: rgba(41, 151, 255, .14); }
 .cmp-yes svg { color: var(--accent-d); }
+/* На телефоне подпись стоит над значением: в одну строку они не помещаются */
+@media (max-width: 520px) {
+  .cmp li { grid-template-columns: minmax(0, 1fr) 24px; gap: 2px 14px; padding: 14px 16px; }
+  .cmp b { grid-area: 2 / 1; text-align: left; }
+  .cmp svg { grid-area: 1 / 2 / 3; }
+}
 
 .pr { display: flex; align-items: baseline; gap: 12px; padding: 18px 20px; border-radius: 16px; background: #1f1f21; font-size: 16px; }
 .pr span { flex: 1; min-width: 0; }
