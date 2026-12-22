@@ -1,75 +1,717 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфолио — сайты для малого бизнеса</title>
-<meta name="description" content="Примеры сайтов для салонов, кафе и студий: онлайн-запись, меню по QR.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сайты с записью в WhatsApp для салонов, клиник и кофеен | Константин</title>
+<meta name="description" content="Одностраничные сайты для малого бизнеса Казахстана: услуги и цены, мастера, фото работ и запись в WhatsApp. Пять живых примеров, демо первого экрана за 1-2 дня.">
+<meta name="theme-color" content="#fbfbfd">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Сайты с записью в WhatsApp для малого бизнеса">
+<meta property="og:description" content="Пять живых примеров: стоматология, салон красоты, барбершоп, груминг-студия и кофейня.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3E%D0%9A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fbfbfd;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e4e8;--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box;margin:0}
-body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{padding:110px 0 70px;text-align:center}
-h1{font-size:clamp(40px,7vw,84px);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-header p{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:620px;margin:24px auto 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-bottom:90px}
-.card{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/3.5;display:flex;align-items:flex-end;color:#fff;transition:transform .6s var(--ease),box-shadow .6s var(--ease);animation:rise .9s var(--ease) both}
-.card:nth-child(2){animation-delay:.12s}
-.card:nth-child(3){animation-delay:.24s}
-.card:nth-child(4){animation-delay:.36s}
-.card:nth-child(5){animation-delay:.48s}
-.card.wide{grid-column:1/-1;aspect-ratio:16/7}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.card:hover{transform:translateY(-8px);box-shadow:0 40px 70px -35px rgba(0,0,0,.45)}
-.card img{position:absolute;inset:0;transition:transform 1.4s var(--ease)}
-.card:hover img{transform:scale(1.05)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.82))}
-.tx{position:relative;z-index:1;padding:30px}
-.tx small{font-size:14px;font-weight:600;opacity:.8}
-.tx h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1;margin:8px 0 10px}
-.tx p{opacity:.85;max-width:380px}
-.go{display:inline-flex;margin-top:20px;padding:11px 20px;border-radius:999px;background:#fff;color:#1d1d1f;font-weight:600;font-size:15px}
-:focus-visible{outline:3px solid #0b7a5c;outline-offset:4px}
-footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:14px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.card,.card.wide{aspect-ratio:4/4.2}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.className='js'</script>
+<script src="assets/app.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Сайты, на которых записываются и заказывают.</h1>
-    <p>Пять примеров для малого бизнеса: стоматология, салон красоты, барбершоп, груминг-студия и кофейня. Откройте с телефона — они сделаны в первую очередь для него.</p>
-  </header>
-  <main class="grid">
-    <a class="card wide" href="clinic.html">
-      <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1800&q=80" alt="Светлый стоматологический кабинет с креслом">
-      <div class="tx"><small>Стоматологическая клиника</small><h2>Дентария</h2><p>Услуги с ценами «от», врачи, первый визит и запись в WhatsApp на удобное время.</p><span class="go">Открыть сайт →</span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ticks" viewBox="0 0 28 18"><path d="m1.5 9.5 4.5 4.5L15 4.5M11 14l1 1 9.5-10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-sys" viewBox="0 0 66 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="5.8" width="3" height="6.2" rx=".8"/><rect x="9" y="3.4" width="3" height="8.6" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M28 11.6 22.3 5.8a8 8 0 0 1 11.4 0Z"/><rect x="39.5" y=".75" width="23" height="10.5" rx="3.3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="41.5" y="2.75" width="17" height="6.5" rx="1.8"/><rect x="63.5" y="4.2" width="1.6" height="3.6" rx=".8" opacity=".45"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Константин, сайты для бизнеса. Наверх">
+      <span class="brand-mark" aria-hidden="true">К</span>
+      <span class="brand-name">Константин</span>
+      <span class="brand-sub">сайты для бизнеса</span>
     </a>
-    <a class="card" href="salon.html">
-      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=80" alt="Светлый зал салона красоты с бордовыми креслами">
-      <div class="tx"><small>Салон красоты</small><h2>Локон</h2><p>Прайс по категориям, мастера, работы и запись в WhatsApp в одно нажатие.</p><span class="go">Открыть сайт →</span></div>
-    </a>
-    <a class="card" href="barber.html">
-      <img src="https://images.unsplash.com/photo-1536520002442-39764a41e987?auto=format&fit=crop&w=1400&q=80" alt="Зал барбершопа с рядом кожаных кресел и зеркал">
-      <div class="tx"><small>Барбершоп</small><h2>Бритва</h2><p>Стрижки, бороды и комплексы с ценами, свой мастер и запись в WhatsApp.</p><span class="go">Открыть сайт →</span></div>
-    </a>
-    <a class="card" href="grooming.html">
-      <img src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?auto=format&fit=crop&w=1400&q=80" alt="Пушистая белая собака в голубой бандане">
-      <div class="tx"><small>Груминг-студия</small><h2>Лапа</h2><p>Услуги с ценами, работы, отзывы и запись на удобное время без звонка.</p><span class="go">Открыть сайт →</span></div>
-    </a>
-    <a class="card" href="coffee.html">
-      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1400&q=80" alt="Бариста рисует латте-арт">
-      <div class="tx"><small>Кофейня</small><h2>Зерно</h2><p>Меню с фотографиями и ценами, которое открывается по QR-коду со стола.</p><span class="go">Открыть сайт →</span></div>
-    </a>
-  </main>
-  <footer>Демонстрационные сайты. Заведения, цены и отзывы вымышлены. Фотографии: Unsplash.</footer>
-</div>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#work">Примеры</a>
+      <a href="#how">Как работает</a>
+      <a href="#features">Что входит</a>
+      <a href="#pricing">Стоимость</a>
+    </nav>
+    <a class="btn btn-primary btn-xs" href="#contact" data-wa>Обсудить сайт</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="menu" id="menu" inert>
+    <nav class="wrap menu-in" aria-label="Меню">
+      <a href="#work" style="--i:0">Примеры</a>
+      <a href="#how" style="--i:1">Как работает</a>
+      <a href="#features" style="--i:2">Что входит</a>
+      <a href="#pricing" style="--i:3">Стоимость</a>
+      <a href="#faq" style="--i:4">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Сайты для салонов, клиник, барбершопов и кофеен</p>
+        <h1 class="display" id="hero-title">Клиенты записываются сами.</h1>
+        <p class="lead">Делаю сайты под телефон: услуги с ценами, мастера, фото работ и кнопка записи в WhatsApp. Клиент из Instagram или 2ГИС пишет вам сразу с выбранной услугой и временем.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg magnetic" href="#work">Смотреть примеры</a>
+          <a class="btn btn-ghost btn-lg" href="#contact" data-wa><svg aria-hidden="true"><use href="#i-chat"/></svg>Написать в WhatsApp</a>
+        </div>
+        <ul class="hero-facts">
+          <li><b>1-2 дня</b><span>демо первого экрана</span></li>
+          <li><b>от 15 000 ₸</b><span>оплата один раз</span></li>
+          <li><b>Удалённо</b><span>по всему Казахстану</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-tilt">
+          <div class="phone hero-phone" aria-hidden="true">
+            <div class="screen">
+              <i class="island"></i>
+
+              <div class="mini is-on" data-niche="clinic" style="--bg:#ffffff;--ink:#0c1524;--mut:#5a6474;--acc:#1f5fd1;--line:#e3e8f0">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo"><i></i>Дентария</span><span class="m-pill">Записаться</span></div>
+                <div class="m-body">
+                  <p class="m-eye">Стоматология · Павлодар</p>
+                  <p class="m-title">Стоматология, где всё <em>понятно заранее.</em></p>
+                  <img class="m-img" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&amp;fit=crop&amp;w=560&amp;h=600&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.42&amp;q=72" alt="" width="560" height="600" decoding="async">
+                  <ul class="m-list">
+                    <li><span>Консультация и план</span><b>3 000 ₸</b></li>
+                    <li><span>Профгигиена</span><b>от 15 000 ₸</b></li>
+                    <li><span>Лечение кариеса</span><b>от 15 000 ₸</b></li>
+                    <li><span>Имплантация</span><b>от 150 000 ₸</b></li>
+                  </ul>
+                </div>
+                <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="mini mini--barber" data-niche="barber" style="--bg:#f3f1ec;--ink:#141414;--mut:#5d5a55;--acc:#1f4d3a;--acc-ink:#fff;--line:#dcd8d0">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo m-logo--caps"><i></i>Бритва</span><span class="m-pill">Записаться</span></div>
+                <div class="m-body">
+                  <p class="m-eye">Барбершоп · Павлодар</p>
+                  <p class="m-title">Чёткий контур.</p>
+                  <img class="m-img m-img--bleed" src="https://images.unsplash.com/photo-1593702295094-aea22597af65?auto=format&amp;fit=crop&amp;w=600&amp;h=480&amp;crop=focalpoint&amp;fp-x=.6&amp;fp-y=.45&amp;q=72" alt="" width="600" height="480" loading="lazy" decoding="async">
+                  <p class="m-title m-title--b">Спокойный час.</p>
+                  <ul class="m-list">
+                    <li><span>Мужская стрижка · 1 час</span><b>5 000 ₸</b></li>
+                    <li><span>Стрижка и борода</span><b>7 500 ₸</b></li>
+                    <li><span>Бритьё опасной бритвой</span><b>4 500 ₸</b></li>
+                    <li><span>Окантовка</span><b>2 000 ₸</b></li>
+                  </ul>
+                </div>
+                <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="mini mini--coffee" data-niche="coffee" style="--bg:#f7f3ec;--ink:#24180f;--mut:#6b5e50;--acc:#a4561d;--acc-ink:#fff;--line:#e5dccf">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo"><i></i>Зерно</span><span class="m-pill">Меню</span></div>
+                <div class="m-body">
+                  <p class="m-open"><i></i>Открыто до 22:00</p>
+                  <p class="m-title">Утром&nbsp;- <em>эспрессо.</em></p>
+                  <img class="m-img" src="https://images.unsplash.com/photo-1772134141698-c47b78663c55?auto=format&amp;fit=crop&amp;w=560&amp;h=600&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;q=72" alt="" width="560" height="600" loading="lazy" decoding="async">
+                  <ul class="m-list">
+                    <li><span>Эспрессо</span><b>900 ₸</b></li>
+                    <li><span>Капучино</span><b>1 400 ₸</b></li>
+                    <li><span>Фильтр дня</span><b>1 200 ₸</b></li>
+                    <li><span>Круассан</span><b>1 100 ₸</b></li>
+                  </ul>
+                </div>
+                <div class="m-wa m-wa--acc">Заказать с собой</div>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="mini mini--salon" data-niche="salon" style="--bg:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--acc:#b1462a;--line:#e8e8ed">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo m-logo--serif"><span>Ло<em>к</em>он</span></span><span class="m-pill">Записаться</span></div>
+                <div class="m-body">
+                  <p class="m-eye">Салон красоты · Павлодар</p>
+                  <p class="m-title">Красота, на которую <em>есть время.</em></p>
+                  <img class="m-img" src="https://images.unsplash.com/photo-1546877625-cb8c71916608?auto=format&amp;fit=crop&amp;w=560&amp;h=600&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.42&amp;q=72" alt="" width="560" height="600" loading="lazy" decoding="async">
+                  <ul class="m-list">
+                    <li><span>Женская стрижка</span><b>6 000 ₸</b></li>
+                    <li><span>Укладка</span><b>5 000 ₸</b></li>
+                    <li><span>Вечерняя причёска</span><b>от 12 000 ₸</b></li>
+                    <li><span>Мужская стрижка</span><b>4 000 ₸</b></li>
+                  </ul>
+                </div>
+                <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="mini mini--groom" data-niche="grooming" style="--bg:#ffd84d;--ink:#161513;--mut:#4f4632;--acc:#161513;--line:rgba(22,21,19,.16)">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo"><i class="paw"></i>Лапа</span><span class="m-pill">Записать</span></div>
+                <div class="m-body">
+                  <p class="m-eye">Груминг · Павлодар</p>
+                  <p class="m-title">Груминг без клеток <em>и без спешки.</em></p>
+                  <img class="m-img" src="https://images.unsplash.com/photo-1630361102412-bd7ed8710307?auto=format&amp;fit=crop&amp;w=560&amp;h=600&amp;crop=focalpoint&amp;fp-x=.5&amp;fp-y=.5&amp;q=72" alt="" width="560" height="600" loading="lazy" decoding="async">
+                  <ul class="m-list">
+                    <li><span>Полный груминг</span><b>от 9 000 ₸</b></li>
+                    <li><span>Экспресс-линька</span><b>от 7 000 ₸</b></li>
+                    <li><span>Гигиена</span><b>3 500 ₸</b></li>
+                    <li><span>Кошки</span><b>от 8 000 ₸</b></li>
+                  </ul>
+                </div>
+                <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                <i class="m-home"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seg" role="group" aria-label="Пример для ниши">
+          <button type="button" data-niche="clinic" aria-pressed="true">Стоматология</button>
+          <button type="button" data-niche="barber" aria-pressed="false">Барбершоп</button>
+          <button type="button" data-niche="coffee" aria-pressed="false">Кофейня</button>
+          <button type="button" data-niche="salon" aria-pressed="false">Салон</button>
+          <button type="button" data-niche="grooming" aria-pressed="false">Груминг</button>
+        </div>
+        <a class="hero-live" id="heroLive" href="clinic.html"><span>Открыть живой сайт «<span id="heroLiveName">Дентария</span>»</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STORY -->
+  <section class="story dark" id="how" data-nav="dark" aria-labelledby="story-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Как это работает</p>
+        <h2 class="h2" id="story-title">Путь клиента: от ссылки до заявки.</h2>
+        <p class="sec-lead">Три шага, которые проходит человек с телефона. На каждом из них обычно теряются клиенты, а сайт этот путь сокращает.</p>
+      </header>
+
+      <div class="story-grid">
+        <div class="story-col">
+        <div class="story-rail" aria-hidden="true"><i></i></div>
+        <ol class="story-steps">
+          <li class="story-step is-active" data-step="0">
+            <span class="step-num">Шаг 1</span>
+            <h3>Переходит из 2ГИС или Instagram.</h3>
+            <p>Нажимает «Сайт» в карточке 2ГИС или ссылку в шапке профиля. Страница лёгкая, без конструктора и тяжёлых скриптов: открывается сразу, даже на мобильном интернете.</p>
+            <div class="step-media" aria-hidden="true"></div>
+          </li>
+          <li class="story-step" data-step="1">
+            <span class="step-num">Шаг 2</span>
+            <h3>За 10 секунд понимает, сколько и к кому.</h3>
+            <p>Цены по категориям, мастера со стажем, фото работ. Не нужно писать «сколько стоит?» в директ и ждать ответа: всё видно на одном экране.</p>
+            <div class="step-media" aria-hidden="true"></div>
+          </li>
+          <li class="story-step" data-step="2">
+            <span class="step-num">Шаг 3</span>
+            <h3>Записывается в два нажатия.</h3>
+            <p>Выбрал услугу и время, нажал «Записаться», и открывается WhatsApp с готовым сообщением. Вам приходит заявка, где уже написано, что, к кому и когда.</p>
+            <div class="step-media" aria-hidden="true"></div>
+          </li>
+        </ol>
+        </div>
+
+        <div class="story-device" aria-hidden="true">
+          <div class="phone story-phone">
+            <div class="screen">
+              <i class="island"></i>
+
+              <div class="st is-on" style="--bg:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--acc:#b1462a;--line:#e8e8ed">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="url"><svg><use href="#i-lock"/></svg><span>lokon.kz</span><i class="url-load"></i></div>
+                <div class="m-nav"><span class="m-logo m-logo--serif"><span>Ло<em>к</em>он</span></span><span class="m-pill">Записаться</span></div>
+                <div class="m-body">
+                  <p class="m-eye">Салон красоты · Павлодар</p>
+                  <p class="m-title">Красота, на которую <em>есть время.</em></p>
+                  <img class="m-img m-img--tall" src="https://images.unsplash.com/photo-1546877625-cb8c71916608?auto=format&amp;fit=crop&amp;w=560&amp;h=420&amp;q=70" alt="" width="560" height="420" loading="lazy" decoding="async">
+                  <p class="m-meta"><span>★ 4,9</span><span>ул. Примерная, 1</span><span>10:00-20:00</span></p>
+                </div>
+                <p class="m-toast"><b>2ГИС</b> Сайт: lokon.kz</p>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="st" style="--bg:#ffffff;--ink:#1d1d1f;--mut:#6e6e73;--acc:#b1462a;--line:#e8e8ed">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="m-nav"><span class="m-logo m-logo--serif"><span>Ло<em>к</em>он</span></span><span class="m-pill">Записаться</span></div>
+                <div class="m-body">
+                  <p class="m-title m-title--sm">Услуги и цены</p>
+                  <p class="m-tabs"><span class="on">Волосы</span><span>Окрашивание</span><span>Ногти</span></p>
+                  <ul class="m-list m-list--rich">
+                    <li style="--d:0"><span>Женская стрижка<small>1 час</small></span><b>6 000 ₸</b></li>
+                    <li style="--d:1"><span>Мужская стрижка<small>45 минут</small></span><b>4 000 ₸</b></li>
+                    <li style="--d:2"><span>Укладка<small>45 минут</small></span><b>5 000 ₸</b></li>
+                    <li style="--d:3"><span>Вечерняя причёска<small>1,5 часа</small></span><b>от 12 000 ₸</b></li>
+                  </ul>
+                  <p class="m-sub">Мастера</p>
+                  <p class="m-team"><span><i>А</i>Алина</span><span><i>Д</i>Дана</span><span><i>М</i>Мадина</span></p>
+                </div>
+                <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                <i class="m-home"></i>
+              </div>
+
+              <div class="st st-chat" style="--acc:#b1462a">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="chat-head"><span class="ava">Л</span><span><b>Салон «Локон»</b><small>онлайн</small></span></div>
+                <div class="chat-body">
+                  <p class="chat-day">Сегодня</p>
+                  <p class="bub out">Здравствуйте! Пишу с сайта «Локон». Хочу записаться: женская стрижка (6 000 ₸), мастер Алина, пятница, 17:30.<span class="meta">17:02 <svg><use href="#i-ticks"/></svg></span></p>
+                  <p class="bub in">Здравствуйте! Записали вас к Алине на пятницу, 17:30. Ждём!<span class="meta">17:04</span></p>
+                </div>
+                <p class="chat-input">Сообщение</p>
+                <i class="m-home"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WORK -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Примеры</p>
+        <h2 class="h2" id="work-title">Пять живых сайтов. Откройте любой, он работает.</h2>
+        <p class="sec-lead">Названия, цены и мастера вымышлены, а всё остальное настоящее: прайс, выбор мастера, запись в WhatsApp. На компьютере любой пример можно открыть прямо в окне телефона.</p>
+      </header>
+
+      <div class="filters" role="group" aria-label="Фильтр по нишам" data-reveal>
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="beauty" aria-pressed="false">Красота и уход</button>
+        <button type="button" data-filter="med" aria-pressed="false">Медицина</button>
+        <button type="button" data-filter="food" aria-pressed="false">Общепит</button>
+        <button type="button" data-filter="service" aria-pressed="false">Услуги</button>
+      </div>
+      <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+
+      <div class="cases" id="cases">
+        <article class="case" data-cat="med" data-reveal style="--i:0;--case-bg:#e6edf9;--case-acc:#1f5fd1">
+          <div class="case-visual" aria-hidden="true">
+            <div class="par par-b"><div class="phone case-phone is-back"><div class="screen" style="--sb:#ffffff"><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/clinic-price.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+            <div class="par par-f"><div class="phone case-phone"><div class="screen" style="--sb:#ffffff"><i class="island"></i><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/clinic-hero.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="case-body">
+            <p class="case-niche">Стоматологическая клиника</p>
+            <h3 class="case-name">Дентария</h3>
+            <p class="case-task">Запись без звонков на ресепшен</p>
+            <p class="case-desc">Направления с ценами «от», врачи со стажем, блок «Первый визит». Пациент выбирает услугу, день и время, и всё это уходит в WhatsApp одним сообщением.</p>
+            <ul class="case-feats">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Прайс по вкладкам</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Карточки врачей</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Запись в WhatsApp</li>
+            </ul>
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="clinic.html">Открыть живой сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-ghost btn-sm qv-btn" type="button" data-qv="clinic.html" data-title="Дентария"><svg aria-hidden="true"><use href="#i-device"/></svg>В окне телефона</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="beauty" data-reveal style="--i:1;--case-bg:#f6ebe6;--case-acc:#b1462a">
+          <div class="case-visual" aria-hidden="true">
+            <div class="par par-b"><div class="phone case-phone is-back"><div class="screen" style="--sb:#ffffff"><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/salon-price.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+            <div class="par par-f"><div class="phone case-phone"><div class="screen" style="--sb:#ffffff"><i class="island"></i><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/salon-hero.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="case-body">
+            <p class="case-niche">Салон красоты</p>
+            <h3 class="case-name">Локон</h3>
+            <p class="case-task">Прайс и выбор мастера</p>
+            <p class="case-desc">Прайс по категориям: волосы, окрашивание, ногти. Клиентка выбирает услугу, а сайт сам показывает, какой мастер её делает.</p>
+            <ul class="case-feats">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Прайс по категориям</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Выбор мастера</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Фото работ</li>
+            </ul>
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="salon.html">Открыть живой сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-ghost btn-sm qv-btn" type="button" data-qv="salon.html" data-title="Локон"><svg aria-hidden="true"><use href="#i-device"/></svg>В окне телефона</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="beauty" data-reveal style="--i:2;--case-bg:#e4e1da;--case-acc:#1f4d3a">
+          <div class="case-visual" aria-hidden="true">
+            <div class="par par-b"><div class="phone case-phone is-back"><div class="screen" style="--sb:#f3f1ec"><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/barber-price.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+            <div class="par par-f"><div class="phone case-phone"><div class="screen" style="--sb:#f3f1ec"><i class="island"></i><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/barber-hero.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="case-body">
+            <p class="case-niche">Барбершоп</p>
+            <h3 class="case-name">Бритва</h3>
+            <p class="case-task">Свой мастер и точное время</p>
+            <p class="case-desc">Стрижки, бороды и комплексы с ценами и длительностью. Запись к конкретному барберу или к любому свободному, без переписки «а когда есть окно?».</p>
+            <ul class="case-feats">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Длительность услуг</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Запись к мастеру</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Фото работ</li>
+            </ul>
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="barber.html">Открыть живой сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-ghost btn-sm qv-btn" type="button" data-qv="barber.html" data-title="Бритва"><svg aria-hidden="true"><use href="#i-device"/></svg>В окне телефона</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="service" data-reveal style="--i:3;--case-bg:#fff1bf;--case-acc:#8a5a00">
+          <div class="case-visual" aria-hidden="true">
+            <div class="par par-b"><div class="phone case-phone is-back"><div class="screen" style="--sb:#ffffff"><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/grooming-price.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+            <div class="par par-f"><div class="phone case-phone"><div class="screen" style="--sb:#ffd84d"><i class="island"></i><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/grooming-hero.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="case-body">
+            <p class="case-niche">Груминг-студия</p>
+            <h3 class="case-name">Лапа</h3>
+            <p class="case-task">Запись без звонка</p>
+            <p class="case-desc">Услуги для собак и кошек с ценами и временем, как проходит визит, фото работ и отзывы. Заявка уходит в WhatsApp с выбранной услугой и временем.</p>
+            <ul class="case-feats">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Цены и время</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Как проходит визит</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Отзывы</li>
+            </ul>
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="grooming.html">Открыть живой сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-ghost btn-sm qv-btn" type="button" data-qv="grooming.html" data-title="Лапа"><svg aria-hidden="true"><use href="#i-device"/></svg>В окне телефона</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="food" data-reveal style="--i:4;--case-bg:#efe4d6;--case-acc:#9a4f18">
+          <div class="case-visual" aria-hidden="true">
+            <div class="par par-b"><div class="phone case-phone is-back"><div class="screen" style="--sb:#f5f0e8"><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/coffee-price.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+            <div class="par par-f"><div class="phone case-phone"><div class="screen" style="--sb:#f7f3ec"><i class="island"></i><div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div><img class="shot" src="assets/shots/coffee-hero.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="case-body">
+            <p class="case-niche">Кофейня</p>
+            <h3 class="case-name">Зерно</h3>
+            <p class="case-task">QR-меню на столах</p>
+            <p class="case-desc">Меню с фото, тегами и ценами, которое открывается по QR-коду со стола. Гость знает, что закажет, ещё до того, как подошёл к стойке.</p>
+            <ul class="case-feats">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Меню с фото</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>QR со стола</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>«Открыто до…»</li>
+            </ul>
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="coffee.html">Открыть живой сайт<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-ghost btn-sm qv-btn" type="button" data-qv="coffee.html" data-title="Зерно"><svg aria-hidden="true"><use href="#i-device"/></svg>В окне телефона</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENTO -->
+  <section class="features dark" id="features" data-nav="dark" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Что входит</p>
+        <h2 class="h2" id="features-title">Почему такие сайты окупаются.</h2>
+        <p class="sec-lead">Ничего лишнего. Только то, что помогает клиенту записаться, а вам не терять заявки.</p>
+      </header>
+
+      <div class="bento">
+        <article class="tile t-mobile spot" data-reveal style="--i:0">
+          <h3>Сделан под телефон. <span>Клиенты из Instagram и 2ГИС открывают сайт с телефона, поэтому текст крупный, цены читаются без зума, а кнопка записи всегда под большим пальцем.</span></h3>
+          <div class="tv tv-thumb" aria-hidden="true">
+            <div class="phone tile-phone">
+              <div class="screen">
+                <i class="island"></i>
+                <div class="st is-on" style="--bg:#ffffff;--ink:#161513;--mut:#64615b;--acc:#161513;--line:#ecebe6">
+                  <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                  <div class="m-nav"><span class="m-logo"><i class="paw"></i>Лапа</span><span class="m-pill">Записаться</span></div>
+                  <div class="m-body">
+                    <p class="m-title m-title--sm">Услуги и цены</p>
+                    <ul class="m-list m-list--rich">
+                      <li><span>Полный груминг<small>1,5-2 часа</small></span><b>от 9 000 ₸</b></li>
+                      <li><span>Экспресс-линька<small>1 час</small></span><b>от 7 000 ₸</b></li>
+                      <li><span>Гигиена<small>30 минут</small></span><b>3 500 ₸</b></li>
+                      <li><span>Кошки<small>1,5 часа</small></span><b>от 8 000 ₸</b></li>
+                    </ul>
+                  </div>
+                  <div class="m-wa"><svg><use href="#i-chat"/></svg>Записаться в WhatsApp</div>
+                </div>
+                <span class="thumb"></span>
+              </div>
+            </div>
+            <span class="tv-tag tv-tag--1">Цены без зума</span>
+            <span class="tv-tag tv-tag--2">Кнопка под пальцем</span>
+          </div>
+        </article>
+
+        <article class="tile t-speed spot" data-reveal style="--i:1">
+          <h3>Открывается сразу. <span>Чистый код без конструктора. Сама страница весит около 40 КБ, это меньше одной фотографии с телефона.</span></h3>
+          <div class="tv tv-meter">
+            <div class="mt"><p class="mt-row"><span>Код страницы</span><b>≈ 40 КБ</b></p><div class="mt-bar" aria-hidden="true"><i style="--v:.035"></i></div></div>
+            <div class="mt"><p class="mt-row"><span>Одно фото с телефона</span><b>≈ 3 МБ</b></p><div class="mt-bar mt-bar--gray" aria-hidden="true"><i style="--v:1"></i></div></div>
+          </div>
+        </article>
+
+        <article class="tile t-wa spot" data-reveal style="--i:2">
+          <h3>Заявка приходит с текстом. <span>Услуга, мастер, день и время. Клиенту не нужно ничего печатать.</span></h3>
+          <div class="tv tv-wa" aria-hidden="true">
+            <p class="bub out">Здравствуйте! Хочу записаться: мужская стрижка, мастер Тимур, сегодня в 18:30.<span class="meta">18:02 <svg><use href="#i-ticks"/></svg></span></p>
+          </div>
+        </article>
+
+        <article class="tile t-qr spot" data-reveal style="--i:3">
+          <h3>Одна ссылка для всего. <span>Шапка Instagram, карточка 2ГИС, реклама и QR-код на ресепшене.</span></h3>
+          <div class="tv tv-qr" aria-hidden="true">
+            <div class="tent"><svg id="qrArt" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg><span>Меню и цены</span></div>
+            <ul class="where"><li>Instagram</li><li>2ГИС</li><li>Реклама</li><li>Ресепшен</li></ul>
+          </div>
+        </article>
+
+        <article class="tile t-own spot" data-reveal style="--i:4">
+          <h3>Сайт ваш. Без абонентки. <span>Не нужно каждый месяц платить конструктору. Оплата один раз, файлы сайта остаются у вас.</span></h3>
+          <ul class="cmp">
+            <li class="cmp-no"><span>Конструктор сайтов</span><b>платёж каждый месяц</b><svg aria-hidden="true"><use href="#i-x"/></svg></li>
+            <li class="cmp-yes"><span>Сайт под ключ</span><b>оплата один раз</b><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+          </ul>
+        </article>
+
+        <article class="tile t-edit spot" data-reveal style="--i:5">
+          <h3>Новые цены в тот же день. <span>Пришлите изменения в WhatsApp, обновлю в течение дня.</span></h3>
+          <div class="tv tv-edit" aria-hidden="true">
+            <p class="pr"><span>Женская стрижка</span><s>6 000 ₸</s><b>6 500 ₸</b></p>
+            <p class="pr-note"><svg><use href="#i-check"/></svg>Обновлено сегодня</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SIMULATOR -->
+  <section class="sim" id="try" aria-labelledby="sim-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Попробуйте как клиент</p>
+        <h2 class="h2" id="sim-title">Три нажатия, и заявка у владельца.</h2>
+        <p class="sec-lead">Выберите нишу, услугу и время. Рядом появится сообщение, которое придёт в WhatsApp бизнеса. Без форм и обратных звонков.</p>
+      </header>
+
+      <div class="sim-grid">
+        <form class="sim-panel" id="sim" data-reveal onsubmit="return false">
+          <fieldset>
+            <legend><span class="sim-n">1</span>Ниша</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="niche" value="clinic" checked><span>Стоматология</span></label>
+              <label class="chip"><input type="radio" name="niche" value="salon"><span>Салон</span></label>
+              <label class="chip"><input type="radio" name="niche" value="barber"><span>Барбершоп</span></label>
+              <label class="chip"><input type="radio" name="niche" value="grooming"><span>Груминг</span></label>
+              <label class="chip"><input type="radio" name="niche" value="coffee"><span>Кофейня</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="sim-n">2</span><span id="simSvcLabel">Услуга</span></legend>
+            <div class="chips chips--rows" id="simSvc"></div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="sim-n">3</span>Когда</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="day" value="сегодня"><span>Сегодня</span></label>
+              <label class="chip"><input type="radio" name="day" value="завтра" checked><span>Завтра</span></label>
+              <label class="chip"><input type="radio" name="day" value="в субботу"><span>В субботу</span></label>
+            </div>
+            <div class="chips chips--time" id="simTime"></div>
+          </fieldset>
+        </form>
+
+        <div class="sim-preview" data-reveal style="--i:1">
+          <div class="phone sim-phone">
+            <div class="screen">
+              <i class="island"></i>
+              <div class="st st-chat is-on" style="--acc:#1d1d1f">
+                <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+                <div class="chat-head"><span class="ava">+7</span><span><b>Новый клиент</b><small>WhatsApp бизнеса</small></span></div>
+                <div class="chat-body" id="simBody">
+                  <p class="chat-day">Новое сообщение</p>
+                  <p class="bub in" id="simBubble"><span id="simText" aria-live="polite">Здравствуйте! Пишу с сайта «Дентария». Хочу записаться: консультация и план лечения (3 000 ₸), завтра в 15:00.</span><span class="meta" id="simClock">12:00</span></p>
+                  <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+                </div>
+                <p class="chat-input">Ответить</p>
+                <i class="m-home"></i>
+              </div>
+            </div>
+          </div>
+          <p class="sim-note">Так заявку видит администратор. Сообщение собирается само, клиенту остаётся нажать «Отправить».</p>
+          <a class="btn btn-primary magnetic" id="simCta" href="#contact" data-wa>Хочу такой же для своего бизнеса</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROCESS -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Как идёт работа</p>
+        <h2 class="h2" id="process-title">Сначала показываю. Потом договариваемся.</h2>
+      </header>
+      <div class="steps-line" data-reveal aria-hidden="true"><i></i></div>
+      <ol class="steps4">
+        <li data-reveal style="--i:0"><span class="s-n">1</span><h3>Заявка и разбор</h3><p>Пишете в WhatsApp, чем занимаетесь, и присылаете ссылку на 2ГИС или Instagram. Смотрю, что уже есть и где теряются клиенты.</p><span class="s-t">В тот же день</span></li>
+        <li data-reveal style="--i:1"><span class="s-n">2</span><h3>Демо первого экрана</h3><p>Собираю первый экран с вашим названием, услугами и цветами. Нравится, продолжаем. Нет, расходимся без обязательств.</p><span class="s-t">1-2 дня</span></li>
+        <li data-reveal style="--i:2"><span class="s-n">3</span><h3>Сборка и наполнение</h3><p>Прайс, мастера или врачи, фото работ, адрес и маршрут. Правки по ходу работы входят в стоимость.</p><span class="s-t">3-5 дней</span></li>
+        <li data-reveal style="--i:3"><span class="s-n">4</span><h3>Запуск</h3><p>Подключаю домен, помогаю поставить ссылку в 2ГИС и шапку Instagram, делаю QR-код для ресепшена и столов.</p><span class="s-t">1 день</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. PRICING -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Стоимость</p>
+        <h2 class="h2" id="pricing-title">Оплата один раз. Без абонентской платы.</h2>
+        <p class="sec-lead">Точную цену называю после разбора: она зависит от числа услуг и разделов. Демо первого экрана вы видите до оплаты.</p>
+      </header>
+      <div class="plans">
+        <article class="plan" data-reveal style="--i:0">
+          <p class="plan-for">Для кофеен и кафе</p>
+          <h3 class="plan-name">QR-меню</h3>
+          <p class="plan-price">15 000-20 000 ₸</p>
+          <ul class="plan-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Меню с фото, ценами и тегами</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Категории и быстрый переход</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>QR-код для столов и витрины</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ссылка для Instagram и 2ГИС</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-wa="Здравствуйте, Константин! Пишу с вашего сайта. Интересует QR-меню для моего заведения.">Обсудить QR-меню</a>
+        </article>
+        <article class="plan plan--main" data-reveal style="--i:1">
+          <p class="plan-badge">Рекомендую</p>
+          <p class="plan-for">Для салонов, клиник, барбершопов</p>
+          <h3 class="plan-name">Сайт с записью</h3>
+          <p class="plan-price">25 000-35 000 ₸</p>
+          <ul class="plan-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Услуги и цены по категориям</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Мастера или врачи</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Фото работ и отзывы</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Запись в WhatsApp с готовым текстом</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Адрес, график и маршрут в 2ГИС</li>
+          </ul>
+          <a class="btn btn-primary magnetic" href="#contact" data-wa="Здравствуйте, Константин! Пишу с вашего сайта. Интересует сайт с записью в WhatsApp.">Обсудить сайт с записью</a>
+        </article>
+        <article class="plan" data-reveal style="--i:2">
+          <p class="plan-for">Когда нужно всё и сразу</p>
+          <h3 class="plan-name">Полная упаковка</h3>
+          <p class="plan-price">от 45 000 ₸</p>
+          <ul class="plan-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Всё из «Сайта с записью»</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Подключение своего домена</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>QR-таблички: макет для печати</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Тексты и подбор фото</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Месяц мелких правок</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-wa="Здравствуйте, Константин! Пишу с вашего сайта. Интересует полная упаковка: сайт, домен и QR-таблички.">Обсудить упаковку</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Вопросы</p>
+        <h2 class="h2" id="faq-title">Что обычно спрашивают.</h2>
+      </header>
+      <div class="faq-list" data-reveal>
+        <details class="faq-item">
+          <summary><span>Зачем сайт, если есть Instagram?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>Instagram хорош, чтобы показывать работы. Но прайс там теряется в сторис и закрепах, а «цена в директ» отпугивает часть людей: они просто уходят к тем, у кого цены видны. Сайт даёт одну ссылку, где сразу понятно, сколько стоит, к кому идти и как записаться. Эту же ссылку можно поставить в шапку профиля, в 2ГИС и в рекламу.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Как менять цены и услуги?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>Присылаете изменения в WhatsApp, обновляю в течение дня. Первый месяц мелкие правки входят в стоимость, дальше по договорённости. Разбираться в коде или в админке не нужно.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Нужно ли платить каждый месяц?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>За сам сайт нет: оплата один раз. Ежемесячной платы за конструктор тоже нет, потому что конструктора нет. Отдельно оплачивается только свой домен, если он нужен, раз в год напрямую регистратору. Для домена .kz по правилам нужен хостинг в Казахстане, это небольшая отдельная плата, её назову заранее.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Сколько времени это занимает?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>Демо первого экрана за 1-2 дня. Готовый сайт обычно через 3-5 дней после того, как вы прислали цены и фото. Если материалов нет, соберём их вместе из вашего 2ГИС и Instagram.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>А если у меня другая ниша?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>Подойдёт любой бизнес, где клиент выбирает услугу и записывается или заказывает: автосервис, фитнес-студия, массаж, ногтевая студия, ветклиника, пекарня. Напишите, чем занимаетесь, и я покажу, как это будет выглядеть у вас.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Что нужно от меня?</span><span class="faq-ico" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></summary>
+          <div class="faq-a"><p>Список услуг с ценами, номер WhatsApp для заявок, адрес и график. Фото можно взять из вашего Instagram или 2ГИС, если разрешите. Всё остальное делаю я.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FINAL CTA -->
+  <section class="final dark" id="contact" data-nav="dark" aria-labelledby="final-title">
+    <div class="wrap final-in">
+      <h2 class="display final-title" id="final-title">Покажу, как это будет выглядеть у вас.</h2>
+      <p class="lead">Напишите, чем занимаетесь, и пришлите ссылку на 2ГИС или Instagram. Отвечу в течение дня и покажу идею под вашу нишу.</p>
+      <div class="cta-row cta-row--center">
+        <a class="btn btn-primary btn-lg magnetic" href="#contact" data-wa><svg aria-hidden="true"><use href="#i-chat"/></svg>Написать в WhatsApp</a>
+        <a class="btn btn-ghost btn-lg" href="#contact" data-tg><svg aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+      </div>
+      <p class="final-meta">Меня зовут Константин. Я из Павлодара, работаю удалённо по всему Казахстану.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <nav class="foot-links" aria-label="Примеры сайтов">
+      <a href="clinic.html">Дентария</a>
+      <a href="salon.html">Локон</a>
+      <a href="barber.html">Бритва</a>
+      <a href="grooming.html">Лапа</a>
+      <a href="coffee.html">Зерно</a>
+    </nav>
+    <p class="foot-note">«Дентария», «Локон», «Бритва», «Лапа» и «Зерно» - демонстрационные сайты, сделанные для портфолио. Названия, адреса, цены, врачи, мастера и отзывы в них вымышлены. Фотографии: Unsplash.</p>
+    <p class="foot-copy">© 2026 Константин. Сайты для малого бизнеса.</p>
+  </div>
+</footer>
+
+<dialog class="qv" id="qv" aria-labelledby="qvTitle">
+  <div class="qv-inner">
+    <div class="qv-side">
+      <p class="eyebrow">Живой сайт</p>
+      <h2 class="qv-title" id="qvTitle">Дентария</h2>
+      <p class="qv-text">Это не картинка: листайте, открывайте вкладки, нажимайте на услуги. Так сайт выглядит у клиента в телефоне.</p>
+      <a class="btn btn-ghost btn-sm" id="qvOpen" href="clinic.html" target="_blank" rel="noopener">Открыть в новой вкладке<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+    <div class="phone qv-phone">
+      <div class="screen qv-screen" style="--sb:#fff">
+        <i class="island"></i>
+        <div class="sbar"><span>9:41</span><svg><use href="#i-sys"/></svg></div>
+        <iframe id="qvFrame" title="Живой пример сайта" src="about:blank"></iframe>
+        <span class="qv-loader" aria-hidden="true"></span>
+      </div>
+    </div>
+    <button class="qv-close" type="button" aria-label="Закрыть просмотр"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+</dialog>
+
 </body>
 </html>
