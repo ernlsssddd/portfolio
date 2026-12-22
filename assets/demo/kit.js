@@ -563,7 +563,7 @@
   const mins = t => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
   const slotFree = (d, t, who) => {
     if (diffDays(d) === 0) { const n = new Date(); if (mins(t) < n.getHours() * 60 + n.getMinutes() + 60) return false; }
-    return hash(dayKey(d) + t + (who || '')) % 4 !== 0;
+    return true; // сайт не ведёт расписание: занятое время уточняет администратор в WhatsApp
   };
   const dayList = B => {
     const out = [], base = today0();
@@ -912,18 +912,6 @@
     });
     renderPick(); update();
   }
-
-  /* ---------- Ближайшее свободное окно ---------- */
-  $$('[data-next-slot]').forEach(el => {
-    const B = D.booking; if (!B) return;
-    const base = today0();
-    for (let i = 1; i < 14; i++) {
-      const d = new Date(base); d.setDate(base.getDate() + i);
-      if (B.workdays && !B.workdays.includes(d.getDay())) continue;
-      const t = B.times.find(x => slotFree(d, x, ''));
-      if (t) { el.textContent = cap(i === 1 ? 'завтра' : DAY_IN[d.getDay()]) + ', ' + t; break; }
-    }
-  });
 
   /* ---------- «Открыто до…» по часам работы ---------- */
   $$('[data-open]').forEach(el => {

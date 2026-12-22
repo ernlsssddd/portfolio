@@ -5,8 +5,11 @@
 
   // ===== Контакты: впишите свои и всё заработает =====
   const CONTACT = {
-    whatsapp: '',   // номер только цифрами, например 77001234567
-    telegram: '',   // имя пользователя без @, например konstantin_sites
+    // Номер WhatsApp записан задом наперёд и частями, чтобы его не собирали боты,
+    // которые ищут номера в коде сайтов. В ссылку он попадает только при нажатии на кнопку.
+    // Пример для 77001234567: ['7654', '3210', '077']. Сюда только рабочий номер, не личный.
+    whatsapp: [],
+    telegram: 'sites_konstantin',   // имя пользователя без @, например konstantin_sites
   };
   // ===================================================
 
@@ -21,13 +24,22 @@
 
   /* ---------- Ссылки WhatsApp и Telegram ---------- */
   const DEFAULT_MSG = 'Здравствуйте, Константин! Пишу с вашего сайта. Хочу обсудить сайт для своего бизнеса.';
-  const waLink = text => 'https://wa.me/' + CONTACT.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
-  const setWa = (a, text) => { a.href = waLink(text || DEFAULT_MSG); a.target = '_blank'; a.rel = 'noopener'; };
-  $$('[data-wa]').forEach(a => setWa(a, a.dataset.wa));
-  $$('[data-tg]').forEach(a => {
-    const user = CONTACT.telegram.replace(/^@/, '').trim();
-    if (!user) { a.hidden = true; return; }
-    a.href = 'https://t.me/' + user; a.target = '_blank'; a.rel = 'noopener';
+  // Если указан Telegram, кнопки ведут в него, иначе в WhatsApp. Текст сообщения подставляется сам.
+  const tgUser = CONTACT.telegram.replace(/^@/, '').trim();
+  const waNumber = Array.from(CONTACT.whatsapp.join('')).reverse().join('');
+  const contactLink = text => {
+    const base = tgUser ? 'https://t.me/' + tgUser : waNumber ? 'https://wa.me/' + waNumber : '';
+    return base && base + '?text=' + encodeURIComponent(text);
+  };
+  const setWa = (a, text) => { a.dataset.wa = text || DEFAULT_MSG; };
+  $$('[data-wa]').forEach(a => {
+    setWa(a, a.dataset.wa);
+    // click срабатывает и от Enter на клавиатуре
+    const arm = () => {
+      const url = contactLink(a.dataset.wa);
+      if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    };
+    ['pointerdown', 'click', 'contextmenu'].forEach(ev => a.addEventListener(ev, arm));
   });
 
   /* ---------- Движок scroll-эффектов: один rAF, lerp-сглаживание ---------- */
@@ -274,7 +286,7 @@
     const src = btn.dataset.qv, title = btn.dataset.title;
     qvTitle.textContent = title;
     qvOpen.href = src;
-    qvFrame.title = 'Живой сайт «' + title + '» в окне телефона';
+    qvFrame.title = 'Демо-сайт «' + title + '» в окне телефона';
     qv.classList.remove('is-loaded');
     qvFrame.src = src;
     if (typeof qv.showModal === 'function') qv.showModal(); else qv.setAttribute('open', '');
