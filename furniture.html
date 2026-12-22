@@ -7,7 +7,7 @@
 <meta name="description" content="Узнайте ориентир цены на мебель на заказ за 30 секунд. Точный расчёт после замера.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Мебель на заказ - калькулятор цены">
-<meta property="og:description" content="Выберите изделие, материал и размеры - ориентир цены сразу на экране.">
+<meta property="og:description" content="Выберите изделие, размеры и материал - ориентир цены и из чего он складывается.">
 <meta name="theme-color" content="#FBFBFD">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Cpath d='M9 7h14v17H9zM16 7v17M9 24v2M23 24v2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
@@ -43,8 +43,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
-h1, h2, h3, p, ol, fieldset, legend { margin: 0; padding: 0; }
-ol { list-style: none; }
+h1, h2, h3, h4, p, ol, ul, fieldset, legend { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
 fieldset { min-width: 0; border: 0; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -108,8 +108,6 @@ h2 { font-size: clamp(26px, 7vw, 40px); line-height: 1.12; }
   color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: -.01em; text-align: center;
 }
 .seg .opt.on { color: var(--ink); }
-.seg.off { opacity: .5; }
-.seg.off .opt, .seg.off input { cursor: default; }
 
 .hero .seg { margin-top: 18px; }
 
@@ -121,7 +119,7 @@ h2 { font-size: clamp(26px, 7vw, 40px); line-height: 1.12; }
   font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; text-align: center;
   animation: pop .5s var(--ease) backwards;
 }
-.items[data-count="5"] .opt:nth-child(-n+3) { grid-column: span 2; }
+.items[data-count="5"] .opt:nth-child(-n+3), .items[data-count="6"] .opt { grid-column: span 2; }
 .items .opt svg { width: 42px; height: 42px; color: var(--muted); transition: color .25s; }
 .items .opt.on, .mats .opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .items .opt.on svg { color: var(--ink); }
@@ -192,6 +190,91 @@ input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--
 }
 .chips .opt.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+/* ---------- Прибавка к цене ---------- */
+.delta { font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.delta.zero { color: var(--muted); font-weight: 400; }
+.delta:empty { display: none; }
+.txt { flex: 1; min-width: 0; }
+.txt .delta { display: block; margin-top: 3px; }
+.seg .opt .delta { display: block; font-size: 12px; font-weight: 500; letter-spacing: -.02em; }
+#quickTop .seg .opt { min-height: 52px; padding: 5px 4px; line-height: 1.25; }
+#quickTop:empty { display: none; }
+#quickTop:not(:empty) + .group, #quickMaterial, #quickMaterial + .group { margin-top: 28px; }
+
+/* ---------- Ещё варианты ---------- */
+.chev { width: 20px; height: 20px; color: var(--muted); transition: transform .45s var(--ease); }
+.open > .chev, .open .acc-head .chev, [open] > summary .chev { transform: rotate(180deg); }
+.more-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 10px; padding: 0 16px;
+  background: none; border: 1px solid rgba(0, 0, 0, .14); border-radius: var(--r-md); font-size: 15px; font-weight: 500; cursor: pointer;
+}
+.more { margin-top: 10px; }
+
+/* ---------- Уточнить цену: разделы ---------- */
+.refine { margin-top: 40px; }
+.refine-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; }
+.refine h3 { font-size: 22px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; outline: none; }
+.refine-head + .note { margin-top: 0; }
+.reset { min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.accs { display: grid; gap: 10px; margin-top: 16px; }
+.accs > * { min-width: 0; }
+.acc { border-radius: var(--r-md); }
+.acc h4 { margin: 0; font-weight: 400; }
+.acc-head {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; padding: 13px 14px 13px 16px;
+  background: none; border: 0; border-radius: var(--r-md); text-align: left; cursor: pointer;
+}
+.acc-head b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.acc-head small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.acc-head .delta { flex: none; }
+.acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s var(--ease), visibility 0s .45s; }
+.acc.open .acc-body { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.acc-in { min-height: 0; overflow: hidden; }
+.acc-pad { padding: 2px 16px 18px; }
+.ctl { padding: 14px 0 6px; }
+.ctl legend { float: left; width: 100%; margin-bottom: 8px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.ctl legend + * { clear: both; }
+.ctl legend + .note { margin: -4px 0 10px; }
+.acc-pad > * + * { border-top: 1px solid var(--line); }
+.acc-pad > .note { margin: 6px 0 0; padding-top: 14px; }
+
+/* Список вариантов с ценами */
+.rows { display: grid; gap: 8px; }
+.row {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 9px 13px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm);
+}
+.row.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.row b, .line-row b { display: block; font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+.row small, .line-row small { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.row > .delta { flex: none; max-width: 52%; text-align: right; }
+
+/* Счётчик и тумблер */
+.line-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 11px 0; }
+.line-row b { font-weight: 600; }
+.single { padding: 0 16px; border-radius: var(--r-md); }
+.count { display: flex; align-items: center; flex: none; background: var(--fill); border-radius: var(--r-sm); }
+.count button { width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: var(--r-sm); font-size: 22px; line-height: 1; cursor: pointer; }
+.count button[aria-disabled=true] { color: #B4B4BA; cursor: default; }
+.count output { min-width: 26px; font-size: 17px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.switch { position: relative; flex: none; width: 50px; height: 30px; background: #DCDCE1; border-radius: 99px; transition: background-color .3s; }
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; background: #fff; border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2); transition: transform .4s var(--ease);
+}
+.on > .switch { background: var(--ink); }
+.on > .switch::after { transform: translateX(20px); }
+
+/* ---------- Из чего складывается цена ---------- */
+.breakdown { margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.breakdown summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; list-style: none; cursor: pointer; }
+.breakdown summary::-webkit-details-marker { display: none; }
+.lines li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 7px 0; font-size: 15px; line-height: 1.35; }
+.lines b { flex: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.lines .total { margin-top: 5px; padding-top: 11px; border-top: 1px solid var(--line); font-weight: 600; }
+.lines .total b { font-weight: 700; }
+.breakdown .note { margin: 6px 0 16px; }
+
 /* ---------- Экран 3 ---------- */
 .result { padding: 24px 20px 20px; box-shadow: var(--shadow); }
 .result h2 { color: var(--muted); font-size: 16px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
@@ -200,6 +283,7 @@ input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--
   white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .price.long { font-size: clamp(22px, 6.5vw, 38px); }
+.price.huge { font-size: clamp(17px, 5.1vw, 30px); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .tags span { padding: 6px 11px; background: var(--fill); border-radius: 9px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .fields { display: grid; gap: 14px; margin-top: 20px; }
@@ -283,7 +367,7 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
 
 /* ---------- Наведение только там, где есть мышь ---------- */
 @media (hover: hover) {
-  .items .opt:not(.on):hover, .mats .opt:not(.on):hover, .chips .opt:not(.on):hover, .top-wa:hover, .sketch:hover { border-color: rgba(0, 0, 0, .28); }
+  .items .opt:not(.on):hover, .mats .opt:not(.on):hover, .row:not(.on):hover, .more-btn:hover, .chips .opt:not(.on):hover, .top-wa:hover, .sketch:hover { border-color: rgba(0, 0, 0, .28); }
   .btn:hover { background: #38383B; }
   .btn-wa:hover { background: #0D6532; }
 }
@@ -298,8 +382,11 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
   .items, .items[data-count] { display: flex; margin-top: 20px; }
   .items .opt { flex: 1; min-height: 136px; font-size: 16px; }
   .items .opt svg { width: 52px; height: 52px; }
-  .mats { grid-template-columns: repeat(3, 1fr); }
-  .mats .opt { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .mats { grid-template-columns: 1fr 1fr; }
+  .mats .opt { padding: 14px 16px; }
+  .acc-head { padding: 16px 22px; }
+  .acc-pad { padding: 2px 22px 22px; }
+  .single { padding: 0 22px; }
   .sizes { padding: 8px 22px; }
   .shots { grid-template-columns: repeat(3, 1fr); }
   .shot, .shot:first-child { grid-column: auto; min-height: 240px; padding: 20px; }
@@ -313,7 +400,10 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
   body { padding-bottom: 24px; }
   .bar { display: none; }
   .calc { grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; padding-top: 64px; align-items: start; }
-  .result { position: sticky; top: 24px; padding: 28px; }
+  .result { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 28px; scrollbar-width: none; }
+  .result::-webkit-scrollbar { display: none; }
+  .btn-wa { position: sticky; z-index: 1; bottom: 0; box-shadow: 0 0 0 10px var(--card), 0 20px 0 10px var(--card); }
+  .price.huge { font-size: 23px; }
   .price { font-size: 35px; }
   .price.long { font-size: 28px; }
   .about { padding-top: 96px; }
@@ -353,30 +443,34 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
 
     <div class="calc">
       <!-- Экран 2: параметры -->
-      <section class="params reveal" aria-labelledby="paramsTitle">
+      <section class="params reveal" id="params" aria-labelledby="paramsTitle">
         <h2 id="paramsTitle">Настройте под себя</h2>
 
-        <fieldset class="group">
-          <legend>Материал</legend>
-          <div class="mats" id="materials"></div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Фурнитура</legend>
-          <div class="seg" id="hardware"></div>
-          <p class="note" id="hardwareNote" hidden></p>
-        </fieldset>
-
+        <!-- Быстрый расчёт -->
+        <div id="quickTop"></div>
         <div class="group">
           <span class="label">Размеры</span>
           <div class="card sizes" id="sizes"></div>
+          <p class="note" id="sizeNote" hidden></p>
         </div>
+        <div id="quickMaterial"></div>
 
         <fieldset class="group">
           <legend>Город</legend>
           <div class="chips" id="cities"></div>
           <p class="note" id="cityNote" hidden></p>
         </fieldset>
+
+        <!-- Подробный расчёт: свёрнутые разделы -->
+        <div class="refine">
+          <div class="refine-head">
+            <h3 id="refineTitle" tabindex="-1">Уточнить цену</h3>
+            <button class="reset tap" id="reset" type="button" hidden>Сбросить уточнения</button>
+          </div>
+          <p class="note">Можно пропустить: ориентир уже посчитан со стандартным набором.</p>
+          <p class="note" id="qtyNote" hidden></p>
+          <div class="accs" id="sections"></div>
+        </div>
       </section>
 
       <!-- Экран 3: результат -->
@@ -386,6 +480,11 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
         <p class="sr" id="priceLive" aria-live="polite"></p>
         <p class="note">Ориентировочная вилка до замера. Не является офертой - итог зависит от проекта, фурнитуры и монтажа.</p>
         <div class="tags" id="tags"></div>
+        <details class="breakdown" id="breakdown">
+          <summary>Из чего складывается цена<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul class="lines" id="lines"></ul>
+          <p class="note">Суммы ориентировочные. Уберите лишнее в уточнениях - цена станет ниже.</p>
+        </details>
 
         <div class="fields">
           <div>
@@ -394,10 +493,11 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
           </div>
           <div>
             <label for="comment">Комментарий <i>- необязательно</i></label>
-            <textarea id="comment" rows="2" maxlength="400" placeholder="Цвет, угол, подсветка"></textarea>
+            <textarea id="comment" rows="2" maxlength="400" placeholder="Цвет, пожелания, удобное время"></textarea>
           </div>
         </div>
         <a class="btn btn-wa tap" id="sendWa" href="#"><svg aria-hidden="true"><use href="#wa"/></svg>Отправить расчёт в WhatsApp</a>
+        <p class="note" id="cutNote" hidden>Сообщение получилось длинным, поэтому часть текста сократили. Остальное допишите в чате.</p>
       </section>
     </div>
 
@@ -426,8 +526,14 @@ footer { padding: 32px 0 8px; color: var(--muted); font-size: 13px; text-align: 
 
 <script>
 /* ==================================================================
-   CONFIG - всё, что меняется под конкретный цех. Ниже этого объекта
-   ничего править не нужно (кроме <title> и og-тегов в начале файла).
+   CONFIG - всё, что меняется под конкретный цех: цены, названия,
+   подсказки и правила "какая опция к какому изделию подходит".
+   Ниже этого объекта ничего править не нужно
+   (кроме <title> и og-тегов в начале файла).
+
+   Пометки у цен:
+     рынок  - цена найдена на сайтах казахстанских цехов 23.12.2026
+     ОЦЕНКА - источника нет, число подобрано, заменить на своё
    ================================================================== */
 const CONFIG = {
   companyName: "Мебель на заказ - Павлодар",
@@ -438,59 +544,315 @@ const CONFIG = {
   // Строка внизу страницы. Для реального цеха поставить "".
   demoNote: "Демонстрационная версия: цены, контакты и описание цеха условные",
 
+  // far: true - доставку не считаем, а пишем, что она отдельно
   cities: [
     { name: "Павлодар",     k: 1.0 },
     { name: "Астана",       k: 1.15 },
     { name: "Алматы",       k: 1.2 },
-    { name: "Другой город", k: 1.15, note: "Доставку и выезд в ваш город посчитаем отдельно, напишите город в комментарии." }
+    { name: "Другой город", k: 1.15, far: true, note: "Доставку и выезд в ваш город посчитаем отдельно, напишите город в комментарии." }
   ],
 
-  materials: [
-    { name: "ЛДСП",          k: 1.0,  text: "Практичный бюджет",              swatch: "linear-gradient(135deg, #EFE9E0, #DDD3C5)" },
-    { name: "МДФ",           k: 1.35, text: "Ровные фасады и цвет",           swatch: "linear-gradient(135deg, #C9D3CF, #9FB0AA)" },
-    { name: "Массив дерева", k: 1.95, text: "Премиум и натуральная текстура", swatch: "repeating-linear-gradient(97deg, #B98A5E 0 5px, #AD7D51 5px 8px, #C2956A 8px 14px)" }
+  rangeSpread: 0.14,     // вилка: -14% / +14% от расчётной цены
+  roundTo: 5000,         // округление границ вилки, ₸
+  messageLimit: 2000,    // предел длины текста в ссылке WhatsApp после кодирования
+
+  /* ---------- Общие цены ---------- */
+  facadeMarkup: 2.3,     // ОЦЕНКА: во сколько раз фасад в готовом изделии дороже цены производителя (работа, отходы, наценка). Подобран по рыночным ценам кухонь
+  bodyM2: 11000,         // ОЦЕНКА: м2 детали корпуса из ЛДСП вместе с распилом, кромкой и сборкой в цехе, ₸
+  topDepth: 0.6,         // столешницы продают погонными метрами при глубине 60 см; другая глубина пересчитывается
+  edgePerM2: 3,          // ОЦЕНКА: сколько метров кромки приходится на 1 м2 деталей
+
+  assembly: { share: 0.10, min: 10000 },                     // рынок: сборка 4-15% от изделия
+  discounts: [{ from: 10, share: 0.10 }, { from: 3, share: 0.05 }],   // ОЦЕНКА: скидка за одинаковые изделия, от большей к меньшей
+
+  /* ---------- Разделы "Уточнить цену" ---------- */
+  sections: [
+    { id: "body",    name: "Корпус" },
+    { id: "hard",    name: "Двери, ящики, ручки" },
+    { id: "fill",    name: "Наполнение" },
+    { id: "top",     name: "Столешница" },
+    { id: "details", name: "Свет и детали" },
+    { id: "order",   name: "Количество, доставка, срок", note: "Замер отдельно не оплачивается: 0 ₸." }   // рынок: замер чаще всего входит в заказ
   ],
 
-  hardware: [
-    { name: "Стандарт",      k: 1.0 },
-    { name: "С доводчиками", k: 1.18 }
+  /* ---------- Опции ----------
+     type:  radio - один вариант из списка, count - счётчик "- 2 +", toggle - да/нет
+     price: цена в ₸, per: за что она берётся
+       piece  - за штуку            door   - за каждую дверь
+       drawer - за каждый ящик      handle - за каждую дверь и ящик
+       facade - за м2 фасада (умножается на facadeMarkup)
+       panels - за м2 деталей корпуса     back   - за м2 задней стенки
+       glass  - за м2 стекла витрины      glassShelf - за м2 стеклянных полок
+       shelf  - за м2 одной полки         edge   - за м.п. кромки
+       top    - за м.п. столешницы        led    - за м.п. подсветки
+       head   - за м2 изголовья
+       body%  - доля от корпуса           facade% - доля от фасадов
+     k + kind: множитель. base - всё изделие, shape - форма и сложность, urgent - срочность
+     line:  в какую строку разбивки попадает: body, facade, top, fill, delivery, assembly
+     when:  когда опция имеет смысл. c.o - уже выбранное, c.w c.h c.d - размеры в метрах
+     short: как назвать выбранное в сводке и в сообщении WhatsApp
+     always: показывать в сводке раздела, даже если не менялось
+     common: общий выбор, сохраняется при смене изделия
+     resets: при изменении вернуть эти опции к значению по умолчанию */
+  options: [
+    { id: "type", type: "radio", section: "quick", ui: "seg", name: "Вид шкафа", def: "hinged", kind: "base", resets: ["doors"],
+      note: { builtin: "Встроенный стоит от стены до стены: двери-купе, своих боковин нет, поэтому дешевле." },
+      choices: [
+        { id: "hinged",  name: "Распашной" },
+        { id: "coupe",   name: "Купе" },
+        { id: "builtin", name: "Встроенный", k: 0.82 }          // рынок: 72 500 против 89 000 за м.п.
+      ] },
+    { id: "shape", type: "radio", section: "quick", ui: "seg", name: "Форма", def: "straight", kind: "shape", choices: [] },   // варианты и множители - у изделий
+    { id: "upper", type: "toggle", section: "quick", name: "Верхние шкафы", hint: "Навесной ряд над столешницей", def: true, shortOff: "без верхних шкафов" },
+
+    { id: "facade", type: "radio", section: "quick", ui: "mats", name: "Материал фасада", def: "ldsp", per: "facade", line: "facade",
+      choices: [
+        { id: "ldsp",    main: true, name: "ЛДСП",                 price: 9500,   text: "Практичный бюджет",               swatch: "linear-gradient(135deg, #EFE9E0, #DDD3C5)" },   // рынок
+        { id: "film",    main: true, name: "МДФ в плёнке, матовый", price: 18500, text: "Ровный цвет, легко мыть",         swatch: "linear-gradient(135deg, #C9D3CF, #9FB0AA)" },   // рынок 17 000 - 20 200
+        { id: "paint",   main: true, name: "МДФ крашеный, матовый", price: 35000, text: "Любой цвет, без швов плёнки",     swatch: "linear-gradient(135deg, #AEB9C4, #7F8E9C)" },   // рынок
+        { id: "solid",   main: true, name: "Массив дерева",         price: 115000, text: "Премиум и натуральная текстура", swatch: "repeating-linear-gradient(97deg, #B98A5E 0 5px, #AD7D51 5px 8px, #C2956A 8px 14px)" },   // рынок
+        { id: "filmG",   name: "МДФ в плёнке, глянец или soft-touch", price: 22000, text: "Soft-touch - бархатистый на ощупь", swatch: "linear-gradient(135deg, #E6ECEA 0 45%, #B3C2BC 45%)" },   // рынок
+        { id: "milled",  name: "МДФ с глубокой фрезеровкой",  price: 26500, text: "Объёмный рисунок на фасаде",       swatch: "linear-gradient(135deg, #D9D4CB, #BDB5A7)" },   // рынок
+        { id: "alu",     name: "Алюминиевая рамка со стеклом", price: 28000, text: "Лёгкий вид, видно содержимое",    swatch: "linear-gradient(135deg, #EDF2F5, #C3CFD6)" },   // рынок
+        { id: "acryl",   name: "Акрил, глянец",               price: 32000, text: "Зеркальный блеск",                 swatch: "linear-gradient(135deg, #FFFFFF 0 40%, #D5D8DD 40%)" },   // рынок
+        { id: "paintG",  name: "МДФ крашеный, глянец",        price: 48000, text: "Любой цвет, полировка",            swatch: "linear-gradient(135deg, #B9C4CE 0 40%, #74838F 40%)" },   // рынок
+        { id: "veneer",  name: "Шпон",                        price: 65000, text: "Тонкий слой настоящего дерева",    swatch: "repeating-linear-gradient(94deg, #C9A57C 0 6px, #BF9A70 6px 9px)" }   // рынок
+      ] },
+    { id: "bodyMat", type: "radio", section: "quick", ui: "mats", name: "Материал", def: "ldsp", per: "panels", line: "body",
+      choices: [
+        { id: "ldsp",  main: true, name: "ЛДСП",          price: 11000, text: "Практичный бюджет",              swatch: "linear-gradient(135deg, #EFE9E0, #DDD3C5)" },   // ОЦЕНКА, то же число, что bodyM2
+        { id: "paint", main: true, name: "МДФ крашеный",  price: 38000, text: "Любой цвет",                     swatch: "linear-gradient(135deg, #AEB9C4, #7F8E9C)" },   // ОЦЕНКА
+        { id: "solid", main: true, name: "Массив дерева", price: 60000, text: "Премиум и натуральная текстура", swatch: "repeating-linear-gradient(97deg, #B98A5E 0 5px, #AD7D51 5px 8px, #C2956A 8px 14px)" }   // ОЦЕНКА
+      ] },
+    { id: "top", type: "radio", section: "top", ui: "mats", name: "Материал столешницы", def: "ldsp", per: "top", line: "top", always: true,
+      choices: [
+        { id: "ldsp",   main: true, name: "ЛДСП",              price: 10000,  text: "Практичный бюджет",                        swatch: "linear-gradient(135deg, #EFE9E0, #DDD3C5)" },   // ОЦЕНКА
+        { id: "post",   main: true, name: "Постформинг",       price: 20000,  text: "Толстая плита со скруглённым краем, стойкая к влаге", swatch: "linear-gradient(135deg, #C9C5BE, #A29C92)" },   // ОЦЕНКА
+        { id: "solid",  main: true, name: "Массив дерева",     price: 50000,  text: "Натуральное дерево",                       swatch: "repeating-linear-gradient(97deg, #B98A5E 0 5px, #AD7D51 5px 8px, #C2956A 8px 14px)" },   // ОЦЕНКА
+        { id: "stone",  main: true, name: "Искусственный камень", price: 60000, text: "Акриловый, без видимых швов",           swatch: "linear-gradient(135deg, #F4F4F2, #D2D2CE)" },   // рынок 55 000 - 85 000
+        { id: "quartz", name: "Кварц",                         price: 117000, text: "Очень твёрдый, стойкий к царапинам",       swatch: "linear-gradient(135deg, #8E9196, #5F6368)" }   // рынок
+      ] },
+
+    /* Корпус */
+    { id: "grade", type: "radio", section: "body", name: "Плита корпуса", def: "std", per: "body%", line: "body",
+      when: c => !c.o.bodyMat || c.o.bodyMat === "ldsp",
+      choices: [
+        { id: "std",  name: "ЛДСП стандарт" },
+        { id: "prem", name: "ЛДСП премиум", price: 0.25, text: "Egger, Lamarty: стойкий рисунок, плотнее плита", short: "ЛДСП премиум" }   // рынок +15-30%
+      ] },
+    { id: "moist", type: "toggle", section: "body", name: "Влагостойкая плита", hint: "Для кухни, ванной, мокрой уборки", price: 0.10, per: "body%", line: "body", short: "влагостойкая плита",
+      when: c => !c.o.bodyMat || c.o.bodyMat === "ldsp" },   // ОЦЕНКА
+    { id: "edge", type: "radio", section: "body", name: "Кромка", hint: "Полоска, которой закрывают срез плиты", def: "thin", per: "edge", line: "body",
+      when: c => !c.o.bodyMat || c.o.bodyMat === "ldsp",
+      choices: [
+        { id: "thin",  name: "0,4 мм" },
+        { id: "thick", name: "2 мм", price: 350, text: "Не скалывается от ударов", short: "кромка 2 мм" }   // ОЦЕНКА
+      ] },
+    { id: "back", type: "radio", section: "body", name: "Задняя стенка", def: "hdf", per: "back", line: "body",
+      choices: [
+        { id: "none", name: "Без стенки", short: "без задней стенки" },
+        { id: "hdf",  name: "ДВП", price: 2500, text: "Тонкий лист, обычный вариант", short: "задняя стенка ДВП" },   // ОЦЕНКА
+        { id: "ldsp", name: "ЛДСП", price: 9000, text: "Жёстче, красиво без фасада", short: "задняя стенка ЛДСП" }   // ОЦЕНКА
+      ] },
+    { id: "complex", type: "toggle", section: "body", name: "Сложное место", hint: "Скошенный потолок, ниша, обход труб", k: 1.10, kind: "shape", short: "сложное место (скос, ниша, трубы)" },   // ОЦЕНКА
+
+    /* Двери, ящики, ручки. Количество по умолчанию считается от ширины - правила у изделий */
+    { id: "doors", type: "count", section: "hard", name: "Двери", hint: "Подобрали по ширине, можно изменить", always: true, line: "fill",
+      price: c => c.o.type && c.o.type !== "hinged" ? 18000 : 4500,   // ОЦЕНКА: петли и ручка на распашную дверь; рельсы и ролики на дверь-купе
+      words: ["дверь", "двери", "дверей"] },
+    { id: "softDoor", type: "toggle", section: "hard", name: "Доводчики на двери", hint: "Дверь закрывается плавно и без хлопка", price: 2500, per: "door", line: "fill", short: "доводчики на двери",   // ОЦЕНКА
+      when: c => c.o.doors > 0 && (!c.o.type || c.o.type === "hinged") },
+    { id: "softCoupe", type: "toggle", section: "hard", name: "Доводчики на двери-купе", hint: "Дверь сама мягко доезжает до края", price: 12000, per: "door", line: "fill", short: "доводчики на двери-купе",   // рынок
+      when: c => c.o.type && c.o.type !== "hinged" },
+    { id: "drawers", type: "count", section: "hard", name: "Ящики", always: true, line: "fill", price: 0, words: ["ящик", "ящика", "ящиков"] },   // цена ящика зависит от направляющих ниже
+    { id: "drawerType", type: "radio", section: "hard", name: "Направляющие ящиков", hint: "Механизм, по которому ездит ящик", def: "ball", per: "drawer", line: "fill",
+      when: c => c.o.drawers > 0,
+      choices: [
+        { id: "ball", name: "Шариковые", price: 8500, text: "Обычные, полное выдвижение" },                    // рынок
+        { id: "soft", name: "С доводчиком", price: 15000, text: "Закрываются плавно", short: "ящики с доводчиком" },   // рынок
+        { id: "blum", name: "Blum или Hettich", price: 25000, text: "Дорогая тихая фурнитура", short: "ящики на Blum/Hettich" }   // ОЦЕНКА
+      ] },
+    { id: "handles", type: "radio", section: "hard", name: "Ручки", def: "std", line: "fill",
+      when: c => (c.o.doors || 0) + (c.o.drawers || 0) > 0 && (!c.o.type || c.o.type === "hinged"),
+      choices: [
+        { id: "std",  name: "Обычные" },
+        { id: "gola", name: "Профиль Gola", price: 0.10, per: "facade%", text: "Паз вместо ручек, открывать за край", short: "профиль Gola" },   // рынок +10% к фасадам
+        { id: "push", name: "Без ручек (push)", price: 3000, per: "handle", text: "Нажали на фасад - открылось", short: "без ручек (push)" }   // ОЦЕНКА
+      ] },
+    { id: "locks", type: "count", section: "hard", name: "Замки", hint: "На дверь или ящик", price: 4500, line: "fill",   // ОЦЕНКА
+      when: c => (c.o.doors || 0) + (c.o.drawers || 0) > 0, range: c => [0, 0, (c.o.doors || 0) + (c.o.drawers || 0)], words: ["замок", "замка", "замков"] },
+    { id: "legs", type: "radio", section: "hard", name: "Опоры", def: "std", per: "piece", line: "fill",
+      choices: [
+        { id: "std",   name: "Обычные" },
+        { id: "adj",   name: "Регулируемые", price: 6000, text: "Комплект, выравнивает по полу", short: "регулируемые опоры" },   // ОЦЕНКА
+        { id: "wheel", name: "Колёсики", price: 8000, text: "Комплект со стопором", short: "колёсики" }   // ОЦЕНКА
+      ] },
+
+    /* Наполнение */
+    { id: "shelves", type: "count", section: "fill", name: "Дополнительные полки", hint: "Сверх обычного набора", price: 13000, per: "shelf", line: "fill", range: c => [0, 0, 12], words: ["доп. полка", "доп. полки", "доп. полок"] },   // ОЦЕНКА
+    { id: "glassShelves", type: "toggle", section: "fill", name: "Стеклянные полки", hint: "Вместо обычных, свет проходит вниз", price: 18000, per: "glassShelf", line: "fill", short: "стеклянные полки" },   // ОЦЕНКА
+    { id: "panto", type: "count", section: "fill", name: "Пантограф", hint: "Штанга, которая опускается к вам", price: 22000, line: "fill", range: c => [0, 0, Math.max(1, Math.round(c.w / 0.9))], words: ["пантограф", "пантографа", "пантографов"] },   // рынок
+    { id: "basket", type: "count", section: "fill", name: "Сетчатая корзина или брючница", hint: "Выдвижная, для белья, брюк, продуктов", price: 9500, line: "fill", range: c => [0, 0, 2 * Math.max(1, Math.round(c.w / 0.9))], words: ["корзина", "корзины", "корзин"] },   // рынок
+    { id: "mirror", type: "count", section: "fill", name: "Зеркало на дверь", price: 15000, line: "fill", range: c => [0, 0, c.o.doors], words: ["зеркало", "зеркала", "зеркал"] },   // рынок
+    { id: "mirrorArt", type: "count", section: "fill", name: "Зеркало с рисунком", hint: "Матовый узор на стекле", price: 25000, line: "fill", range: c => [0, 0, c.o.doors - c.o.mirror],
+      when: c => c.o.doors - c.o.mirror > 0, words: ["зеркало с рисунком", "зеркала с рисунком", "зеркал с рисунком"] },   // рынок
+
+    /* Свет и детали */
+    { id: "glass", type: "radio", section: "details", name: "Стекло витрины", def: "plain", per: "glass", line: "fill",
+      choices: [
+        { id: "plain", name: "Обычное", price: 30000 },   // ОЦЕНКА
+        { id: "temp",  name: "Закалённое", price: 42000, text: "Крепче, при ударе не даёт острых осколков", short: "закалённое стекло" }   // ОЦЕНКА
+      ] },
+    { id: "led", type: "toggle", section: "details", name: "LED-подсветка", hint: "Светодиодная лента в профиле", price: 12000, per: "led", line: "fill", short: "LED-подсветка" },   // рынок 8 000 - 15 000
+    { id: "holes", type: "count", section: "details", name: "Отверстия под кабель", hint: "С аккуратной заглушкой", price: 3000, line: "fill", range: c => [0, 0, 6], words: ["отверстие под кабель", "отверстия под кабель", "отверстий под кабель"] },   // ОЦЕНКА
+    { id: "sockets", type: "count", section: "details", name: "Встроенные розетки", hint: "Блок прямо в столешнице", price: 12000, line: "fill", range: c => [0, 0, 4], words: ["блок розеток", "блока розеток", "блоков розеток"] },   // ОЦЕНКА
+    { id: "logo", type: "toggle", section: "details", name: "Логотип на стойке", hint: "Объёмные буквы или знак", price: 45000, per: "piece", line: "fill", short: "логотип на стойке" },   // ОЦЕНКА
+    { id: "bedLift", type: "toggle", section: "details", name: "Подъёмный механизм", hint: "Матрас поднимается, внизу ящик для белья", price: 45000, per: "piece", line: "fill", short: "подъёмный механизм" },   // ОЦЕНКА
+    { id: "headboard", type: "toggle", section: "details", name: "Мягкое изголовье", hint: "Обивка тканью или экокожей", price: 35000, per: "head", line: "fill", short: "мягкое изголовье" },   // ОЦЕНКА
+    { id: "frame", type: "radio", section: "details", name: "Каркас", def: "std", per: "piece", line: "fill",
+      choices: [
+        { id: "std",   name: "Обычный" },
+        { id: "metal", name: "Металлокаркас", price: 25000, text: "Крашеная труба", short: "металлокаркас" },   // ОЦЕНКА
+        { id: "loft",  name: "Опоры лофт", price: 45000, text: "Массивные, сварные, чёрные", short: "опоры лофт" }   // ОЦЕНКА
+      ] },
+
+    /* Количество, доставка, срок. Эти суммы не умножаются на город, форму и срочность */
+    { id: "qty", type: "count", section: "order", name: "Одинаковых изделий", hint: "Скидка 5% от 3 шт., 10% от 10 шт.", price: 0, range: c => [1, 1, 20], words: ["шт.", "шт.", "шт."] },
+    { id: "urgent", type: "radio", section: "order", name: "Срок изготовления", def: "std", kind: "urgent", common: true,
+      choices: [
+        { id: "std",   name: "Обычный" },
+        { id: "fast",  name: "Срочно", k: 1.15, short: "срочно" },              // рынок
+        { id: "ultra", name: "Очень срочно", k: 1.30, short: "очень срочно" }   // рынок
+      ] },
+    { id: "delivery", type: "radio", section: "order", name: "Доставка", def: "city", per: "order", line: "delivery", common: true, always: true,
+      choices: [
+        { id: "city",   name: "По городу", price: 7000, short: "доставка" },   // рынок 5 000 - 15 000
+        { id: "pickup", name: "Заберу сам", short: "самовывоз" }
+      ] },
+    { id: "lift", type: "radio", section: "order", name: "Подъём", def: "none", per: "piece", line: "delivery", common: true,
+      when: c => c.o.delivery === "city",
+      choices: [
+        { id: "none",   name: "Не нужен", text: "Первый этаж или частный дом" },
+        { id: "lift",   name: "На лифте", price: 3000, short: "подъём на лифте" },   // рынок 1 000 - 3 000
+        { id: "stairs", name: "Без лифта", text: "1 500 ₸ за этаж, для начала 2 этажа", short: "подъём без лифта" }
+      ] },
+    { id: "floors", type: "count", section: "order", name: "Сколько этажей", price: 1500, line: "delivery", common: true, always: true,   // рынок 1 000 - 1 500 за этаж
+      when: c => c.o.lift === "stairs", range: c => [2, 1, 25], words: ["этаж", "этажа", "этажей"] },
+    { id: "assembly", type: "toggle", section: "order", name: "Сборка и монтаж", hint: "10% от изделия, минимум 10 000 ₸", def: true, line: "assembly", common: true, always: true, short: "сборка", shortOff: "без сборки" },   // рынок, числа в assembly выше
+    { id: "remove", type: "toggle", section: "order", name: "Разобрать и вывезти старую мебель", price: 12000, per: "order", line: "assembly", common: true, short: "вывоз старой мебели" },   // ОЦЕНКА
+    { id: "viz", type: "toggle", section: "order", name: "3D-визуализация", hint: "Картинка мебели в вашей комнате до заказа", price: 30000, per: "order", line: "assembly", common: true, short: "3D-визуализация" }   // рынок
   ],
 
-  rangeSpread: 0.14,   // вилка: -14% / +14% от расчётной цены
-  roundTo: 5000,       // округление границ вилки, ₸
-
-  /* Цена изделия в ЛДСП, стандартной фурнитуре, город с коэф. 1.0:
-       base + front * (Ш x В) + top * (Ш x Г) + side * (В x Г), площади в м2.
-     base  - работа и мелочи, которые не зависят от размера, ₸
-     front - цена м2 фасада, top - м2 столешницы/полок, side - м2 боковин
-     w/h/d: [по умолчанию, минимум, максимум] в см
-     labels        - свои подписи размеров (необязательно)
-     noSoftClose   - доводчики к изделию не ставятся, текст объясняет почему */
+  /* ---------- Изделия ----------
+     w/h/d: [по умолчанию, минимум, максимум] в см;  labels - свои подписи размеров
+     base  - работа, которая не зависит от размера, ₸;  perM - работа за метр ширины, ₸   (всё ОЦЕНКА, подогнано по рыночным "от")
+     material - какая опция стоит в быстром расчёте как "Материал"
+     options  - какие опции подходят изделию (порядок не важен)
+     def      - значения по умолчанию, если отличаются от общих
+     choices  - свой список вариантов;  only - какие варианты из общего списка оставить
+     count    - [по умолчанию, минимум, максимум] для дверей и ящиков
+     geo      - площади в м2 и длины в м: front фасады, panels детали корпуса, back задняя стенка */
   items: [
     { id: "business", name: "Для бизнеса", list: [
-      { name: "Витрина",        icon: "showcase",  w: [100, 40, 300], h: [200, 80, 260], d: [40, 25, 80],
-        price: { base: 35000, front: 45000, top: 40000, side: 30000 } },
-      { name: "Стойка ресепшн", icon: "reception", w: [180, 80, 500], h: [110, 75, 130], d: [60, 40, 120],
-        price: { base: 40000, front: 50000, top: 45000, side: 35000 } },
-      { name: "Стеллаж",        icon: "shelf",     w: [120, 40, 400], h: [200, 60, 300], d: [40, 20, 80],
-        price: { base: 15000, front: 18000, top: 25000, side: 20000 },
-        noSoftClose: "У стеллажа нет дверей и ящиков, доводчики не нужны." },
-      { name: "Офисный стол",   icon: "desk",      w: [140, 80, 300], h: [75, 60, 120],  d: [70, 50, 120],
-        price: { base: 20000, front: 12000, top: 35000, side: 10000 } }
+      { id: "showcase", name: "Витрина", icon: "showcase", w: [100, 40, 300], h: [200, 80, 260], d: [40, 25, 80],
+        base: 30000, perM: 0, material: "facade",
+        options: ["facade", "grade", "moist", "edge", "back", "doors", "softDoor", "drawers", "drawerType", "handles", "locks", "legs", "shelves", "glassShelves", "glass", "led"],
+        only: { handles: ["std", "push"], facade: ["ldsp", "film", "paint", "solid", "filmG", "milled", "acryl", "paintG", "veneer"] },
+        count: { doors: c => hingedDoors(c.w), drawers: c => [0, 0, Math.floor(c.w / 0.4)] },
+        // 65% лицевой стороны - стекло, 35% - цоколь и рамки в материале фасада
+        geo: c => ({ front: 0.35 * c.w * c.h, glass: 0.65 * c.w * c.h, panels: 2 * c.h * c.d + 6 * c.w * c.d, back: c.w * c.h, glassShelf: 4 * c.w * c.d, shelf: c.w * c.d, led: 2 * c.h }) },
+
+      { id: "reception", name: "Стойка ресепшн", icon: "reception", w: [180, 80, 500], h: [110, 75, 130], d: [60, 40, 120],
+        base: 40000, perM: 25000, material: "facade",
+        options: ["shape", "facade", "top", "grade", "moist", "edge", "drawers", "drawerType", "handles", "locks", "shelves", "led", "holes", "sockets", "logo"],
+        only: { handles: ["std", "push"], facade: ["ldsp", "film", "paint", "solid", "filmG", "milled", "acryl", "paintG", "veneer"] },
+        choices: { shape: [
+          { id: "straight", name: "Прямая" },
+          { id: "corner", name: "Угловая", k: 1.22 },      // рынок +20-25%
+          { id: "u", name: "П-образная", k: 1.65 } ] },    // рынок 580 000 против 350 000
+        note: { shape: { u: "Радиусная (полукруглая) стойка считается так же, как П-образная." } },
+        count: { drawers: c => [Math.round(c.w / 0.9), 0, Math.round(c.w / 0.3)] },
+        // Фасадом закрыты лицо и обе боковины
+        geo: c => ({ front: c.w * c.h + 2 * c.d * c.h, panels: c.w * c.d + (Math.max(1, Math.round(c.w / 0.9)) + 1) * c.h * c.d, top: c.w * c.d, shelf: c.d * c.w / Math.max(1, Math.round(c.w / 0.9)), led: c.w }) },
+
+      { id: "shelf", name: "Стеллаж", icon: "shelf", w: [120, 40, 400], h: [200, 60, 300], d: [40, 20, 80],
+        base: 8000, perM: 0, material: "bodyMat",
+        options: ["bodyMat", "grade", "moist", "edge", "back", "complex", "legs", "shelves", "led", "frame"],
+        def: { back: "none" }, only: { legs: ["std", "adj", "wheel"] },
+        geo: c => ({ panels: 2 * c.h * c.d + Math.max(2, Math.round(c.h / 0.35)) * c.w * c.d, back: c.w * c.h, shelf: c.w * c.d, led: c.w }) },
+
+      { id: "desk", name: "Офисный стол", icon: "desk", w: [140, 80, 300], h: [75, 60, 120], d: [70, 50, 120],
+        base: 20000, perM: 0, material: "top",
+        options: ["top", "grade", "moist", "edge", "drawers", "drawerType", "handles", "locks", "holes", "sockets", "frame"],
+        only: { handles: ["std", "push"] },
+        count: { drawers: c => [0, 0, c.w >= 1.6 ? 6 : 3] },
+        geo: c => ({ panels: 2 * c.h * c.d + 0.35 * c.w, top: c.w * c.d }) }
     ] },
+
     { id: "home", name: "Для дома", list: [
-      { name: "Шкаф",    icon: "wardrobe", w: [180, 50, 500], h: [240, 120, 300], d: [60, 35, 80],
-        price: { base: 30000, front: 38000, top: 25000, side: 22000 } },
-      { name: "Комод",   icon: "dresser",  w: [100, 40, 240], h: [85, 50, 140],   d: [45, 30, 65],
-        price: { base: 20000, front: 60000, top: 30000, side: 25000 } },
-      { name: "Тумба",   icon: "cabinet",  w: [50, 30, 200],  h: [55, 30, 100],   d: [40, 25, 65],
-        price: { base: 14000, front: 55000, top: 25000, side: 20000 } },
-      { name: "Кровать", icon: "bed",      w: [160, 80, 220], h: [100, 40, 160],  d: [200, 160, 220],
-        labels: { h: "Высота изголовья", d: "Длина" },
-        price: { base: 45000, front: 25000, top: 22000, side: 5000 } },
-      { name: "Стол",    icon: "table",    w: [120, 60, 300], h: [75, 45, 110],   d: [80, 50, 140],
-        price: { base: 22000, front: 10000, top: 38000, side: 8000 },
-        noSoftClose: "У стола нет дверей и ящиков, доводчики не нужны." }
+      { id: "kitchen", name: "Кухня", icon: "kitchen", w: [300, 120, 800], h: [72, 50, 110], d: [60, 50, 90],
+        labels: { w: "Длина", h: "Высота верхних шкафов", d: "Глубина столешницы" }, hideH: c => !c.o.upper,
+        base: 45000, perM: 25000, material: "facade",   // perM: цоколь, стеновая панель, врезка мойки и плиты
+        options: ["shape", "upper", "facade", "top", "grade", "moist", "edge", "back", "complex", "doors", "softDoor", "drawers", "drawerType", "handles", "shelves", "basket", "led"],
+        def: { top: "post" }, only: { top: ["post", "solid", "stone", "quartz"] },
+        choices: { shape: [
+          { id: "straight", name: "Прямая" },
+          { id: "corner", name: "Угловая", k: 1.10 },      // рынок
+          { id: "u", name: "П-образная", k: 1.10 } ] },    // рынок
+        note: { shape: { corner: "Длина - сумма обеих сторон.", u: "Длина - сумма всех трёх сторон." } },
+        count: {
+          doors: c => { const rows = c.o.upper ? 2 : 1; return [rows * Math.round(c.w / 0.6), rows * Math.ceil(c.w / 0.9), rows * Math.floor(c.w / 0.3)]; },
+          drawers: c => [Math.round(c.w), 0, Math.round(c.w / 0.4)] },
+        // Нижние шкафы высотой 72 см, верхние глубиной 30 см, один модуль 60 см. Без верхних работы на 40% меньше
+        geo: c => { const up = c.o.upper ? 1 : 0; return {
+          front: c.w * (0.72 + up * c.h), panels: 4.4 * c.w * c.d + up * c.w * (c.h + 0.9), back: c.w * (0.72 + up * c.h),
+          top: c.w * c.d, shelf: 0.6 * c.d, led: c.w, workLen: c.w * (up ? 1 : 0.6) }; } },
+
+      { id: "wardrobe", name: "Шкаф", icon: "wardrobe", w: [180, 50, 500], h: [240, 120, 300], d: [60, 35, 80],
+        base: 25000, perM: 0, material: "facade",
+        options: ["type", "shape", "facade", "grade", "moist", "edge", "back", "complex", "doors", "softDoor", "softCoupe", "drawers", "drawerType", "handles", "shelves", "panto", "basket", "mirror", "mirrorArt", "led"],
+        choices: { shape: [
+          { id: "straight", name: "Прямой" },
+          { id: "corner", name: "Угловой", k: 1.28 },      // рынок 115 000 против 89 000
+          { id: "radius", name: "Радиусный", k: 2.0 } ] }, // рынок 185 000 против 89 000
+        note: { shape: { radius: "Радиусный - с выгнутыми или вогнутыми дверями." } },
+        count: {
+          doors: c => c.o.type === "hinged" ? hingedDoors(c.w) : [Math.max(2, Math.ceil(c.w / 0.9)), Math.max(2, Math.ceil(c.w / 1.2)), Math.max(2, Math.floor(c.w / 0.5))],
+          drawers: c => [Math.max(1, Math.round(c.w / 0.9)), 0, 4 * Math.max(1, Math.round(c.w / 0.9))] },
+        // Секция около 90 см, в каждой по 3 полки
+        geo: c => { const sec = Math.max(1, Math.round(c.w / 0.9)); return {
+          front: c.w * c.h, panels: (sec + 1) * c.h * c.d + 5 * c.w * c.d, back: c.w * c.h, shelf: c.w / sec * c.d, led: c.w }; } },
+
+      { id: "dresser", name: "Комод", icon: "dresser", w: [100, 40, 240], h: [85, 50, 140], d: [45, 30, 65],
+        base: 10000, perM: 0, material: "facade",
+        options: ["facade", "grade", "moist", "edge", "back", "doors", "softDoor", "drawers", "drawerType", "handles", "legs", "shelves"],
+        only: { facade: ["ldsp", "film", "paint", "solid", "filmG", "milled", "acryl", "paintG", "veneer"] },
+        count: {
+          doors: c => [0, 0, Math.floor(c.w / 0.3)],
+          drawers: c => { const n = Math.max(1, Math.round(c.h / 0.25)) * (c.w > 1.2 ? 2 : 1); return [n, 1, n + 4]; } },
+        geo: c => ({ front: c.w * c.h, panels: 2 * c.h * c.d + 2 * c.w * c.d, back: c.w * c.h, shelf: c.w * c.d }) },
+
+      { id: "cabinet", name: "Тумба", icon: "cabinet", w: [50, 30, 200], h: [55, 30, 100], d: [40, 25, 65],
+        base: 12000, perM: 0, material: "facade",
+        options: ["facade", "grade", "moist", "edge", "back", "doors", "softDoor", "drawers", "drawerType", "handles", "legs", "shelves"],
+        only: { facade: ["ldsp", "film", "paint", "solid", "filmG", "milled", "acryl", "paintG", "veneer"] },
+        count: {
+          doors: c => [0, 0, Math.floor(c.w / 0.3)],
+          drawers: c => { const n = Math.max(1, Math.round(c.h / 0.25)) * (c.w > 1.2 ? 2 : 1); return [n, c.o.doors ? 0 : 1, n + 3]; } },
+        geo: c => ({ front: c.w * c.h, panels: 2 * c.h * c.d + 2 * c.w * c.d, back: c.w * c.h, shelf: c.w * c.d }) },
+
+      { id: "bed", name: "Кровать", icon: "bed", w: [160, 80, 220], h: [100, 40, 160], d: [200, 160, 220],
+        labels: { h: "Высота изголовья", d: "Длина" }, sizeNote: "Цена без матраса.",
+        base: 30000, perM: 0, material: "facade", materialName: "Материал",
+        options: ["facade", "bedLift", "headboard", "led"],
+        only: { facade: ["ldsp", "film", "paint", "solid", "filmG", "milled", "veneer"] },
+        // Фасад - изголовье выше матраса и царги 25 см; panels - основание под матрас
+        geo: c => ({ front: c.w * Math.max(0.1, c.h - 0.3) + 0.25 * (2 * c.d + c.w), head: c.w * Math.max(0.1, c.h - 0.3), panels: c.w * c.d, led: c.w }) },
+
+      { id: "table", name: "Стол", icon: "table", w: [120, 60, 300], h: [75, 45, 110], d: [80, 50, 140],
+        base: 35000, perM: 0, material: "top",           // base: работа вместе с обычными ножками
+        options: ["top", "frame"],
+        geo: c => ({ panels: 0, top: c.w * c.d }) }
     ] }
   ],
 
@@ -514,6 +876,10 @@ const CONFIG = {
     { title: "Мебель для дома",     icon: "wardrobe",  url: "", gradient: "linear-gradient(150deg, #F6F1EA, #DCCDBA)" }
   ]
 };
+// Распашные двери: обычно по 50 см, не шире 65 см и не уже 30 см
+function hingedDoors(w) {
+  return [Math.max(1, Math.round(w / 0.5)), Math.max(1, Math.ceil(w / 0.65)), Math.max(1, Math.floor(w / 0.3))];
+}
 
 /* ---------- Иконки (линейные, 48x48) ---------- */
 const ICONS = {
@@ -525,79 +891,239 @@ const ICONS = {
   dresser:   '<rect x="6" y="11" width="36" height="27" rx="2"/><path d="M6 20h36M6 29h36M21 15.500h6M21 24.500h6M21 33.500h6M10 38v4M38 38v4"/>',
   cabinet:   '<rect x="11" y="12" width="26" height="24" rx="2"/><path d="M11 24h26M21.500 18h5M21.500 30h5M15 36v6M33 36v6"/>',
   bed:       '<path d="M6 41V13a4 4 0 014-4h28a4 4 0 014 4v28M6 36h36M6 26h36M11 26v-4a2 2 0 012-2h7a2 2 0 012 2v4M26 26v-4a2 2 0 012-2h7a2 2 0 012 2v4"/>',
+  kitchen:   '<path d="M5 6h38v12H5zM18 6v12M30 6v12M3 26h42M6 26v16h36V26M18 26v16M30 26v16M14.5 31v4M21.5 31v4M33.500 32h5"/>',
   table:     '<path d="M4 16h40M9 16v25M39 16v25M9 22h30"/>',
   saw:       '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="3"/><path d="M24 11V6l5 5.500M37 24h5l-5.500 5M24 37v5l-5-5.500M11 24H6l5.500-5"/>'
 };
 const icon = id => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id] || ""}</svg>`;
 
+/* ---------- Правила опций ---------- */
+const OPT = Object.fromEntries(CONFIG.options.map(o => [o.id, o]));
+const ITEMS = CONFIG.items.flatMap(c => c.list);
+const itemById = id => ITEMS.find(i => i.id === id) || ITEMS[0];
+const cityByName = name => CONFIG.cities.find(c => c.name === name) || CONFIG.cities[0];
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+const hasOption = (item, opt) => opt.section === "order" || item.options.includes(opt.id);
+const sectionOf = (item, opt) => opt.id === item.material ? "quick" : opt.section;
+function choicesOf(item, opt) {
+  const list = (item.choices && item.choices[opt.id]) || opt.choices;
+  const only = item.only && item.only[opt.id];
+  return only ? list.filter(c => only.includes(c.id)) : list;
+}
+function rangeOf(c, opt) {
+  const [def, min, max] = (c.item.count && c.item.count[opt.id] || opt.range)(c);
+  const top = Math.max(min, max);
+  return { def: clamp(def, min, top), min, max: top };
+}
+const defaultOf = (c, opt) => opt.type === "count" ? rangeOf(c, opt).def
+  : (c.item.def && c.item.def[opt.id] !== undefined) ? c.item.def[opt.id] : opt.def || false;
+
+/* Состояние -> проверенный набор: только подходящие изделию опции с допустимыми значениями.
+   state.o хранит лишь то, что посетитель менял сам; остальное берётся по умолчанию. */
+function normalize(state) {
+  const item = itemById(state.item), size = {};
+  for (const k of ["w", "h", "d"]) {
+    const [def, min, max] = item[k], v = Number(state.size && state.size[k]);
+    size[k] = Number.isFinite(v) && v > 0 ? clamp(Math.round(v), min, max) : def;
+  }
+  const c = { item, size, w: size.w / 100, h: size.h / 100, d: size.d / 100, city: cityByName(state.city), o: {}, def: {}, range: {} };
+  for (const opt of CONFIG.options) {
+    if (!hasOption(item, opt) || (opt.when && !opt.when(c))) continue;
+    const def = defaultOf(c, opt);
+    let v = state.o && state.o[opt.id];
+    if (v === undefined) v = def;
+    if (opt.type === "count") {
+      const r = c.range[opt.id] = rangeOf(c, opt);
+      v = Number.isFinite(Number(v)) ? clamp(Math.round(Number(v)), r.min, r.max) : def;
+    } else if (opt.type === "radio" && !choicesOf(item, opt).some(x => x.id === v)) v = def;
+    else if (opt.type === "toggle") v = !!v;
+    c.o[opt.id] = v;
+    c.def[opt.id] = def;
+  }
+  return c;
+}
+
+/* ---------- Расчёт: чистая функция, к странице не обращается ----------
+   calc(state) -> { lo, hi, total, lines }. Сумма lines всегда равна total. */
+function calc(state) {
+  const c = normalize(state), { item, o } = c, g = item.geo(c);
+  const qty = o.qty, panels = g.panels || 0;
+  const body = panels * CONFIG.bodyM2;
+  const sum = { work: item.base + item.perM * (g.workLen || c.w), body: item.options.includes("bodyMat") ? 0 : body, facade: 0, top: 0, fill: 0, delivery: 0, assembly: 0 };
+  const units = {
+    piece: 1, order: 1, door: o.doors || 0, drawer: o.drawers || 0, handle: (o.doors || 0) + (o.drawers || 0),
+    facade: (g.front || 0) * CONFIG.facadeMarkup, panels, back: g.back || 0, glass: g.glass || 0, glassShelf: g.glassShelf || 0,
+    shelf: g.shelf || 0, edge: panels * CONFIG.edgePerM2, top: (g.top || 0) / CONFIG.topDepth, led: g.led || 0, head: g.head || 0,
+    "body%": body
+  };
+  const k = { base: 1, shape: 1, urgent: 1 };
+  for (const opt of CONFIG.options) {
+    const v = o[opt.id];
+    if (v === undefined || v === false) continue;
+    const pick = opt.type === "radio" ? choicesOf(item, opt).find(x => x.id === v) : opt;
+    if (pick.k) k[opt.kind] *= pick.k;
+    if (!pick.price) continue;
+    const price = typeof pick.price === "function" ? pick.price(c) : pick.price;
+    const per = pick.per || opt.per || "piece";
+    let amount = price * (per === "facade%" ? sum.facade : units[per]) * (opt.type === "count" ? v : 1);
+    if (opt.id === "delivery" && c.city.far) amount = 0;
+    sum[opt.line] += amount;
+  }
+
+  // Изделие: детали x вид x город, затем форма и срочность одной строкой. Каждая строка - целые сотни тенге
+  const r100 = n => Math.round(n / 100) * 100;
+  const scale = k.base * c.city.k * qty;
+  const part = { work: r100(sum.work * scale), body: r100(sum.body * scale), facade: r100(sum.facade * scale), top: r100(sum.top * scale), fill: r100(sum.fill * scale) };
+  const plain = part.work + part.body + part.facade + part.top + part.fill;
+  const shaped = plain * k.shape, goods = shaped * k.urgent;
+  const extra = r100(goods - plain);
+  const off = (CONFIG.discounts.find(d => qty >= d.from) || { share: 0 }).share;
+  const discount = r100((plain + extra) * off);
+
+  // Услуги: без города, формы и срочности. Подъём - за каждое изделие, доставка - одна на заказ
+  const perOrder = o.delivery === "city" && !c.city.far ? choicesOf(item, OPT.delivery).find(x => x.id === "city").price : 0;
+  const delivery = r100(perOrder + (sum.delivery - perOrder) * qty);
+  const assembly = r100(sum.assembly + (o.assembly ? Math.max(CONFIG.assembly.min, shaped * CONFIG.assembly.share) : 0));
+
+  const extraName = [k.shape !== 1 && "форма и сложность", k.urgent !== 1 && "срочность"].filter(Boolean).join(", ");
+  const shelfLike = item.options.includes("bodyMat");
+  let lines = [
+    { id: "work", name: item.options.includes("frame") && !panels ? "Работа и ножки" : "Работа", sum: part.work },
+    { id: "body", name: shelfLike ? "Полки и стенки" : "Корпус", sum: part.body },
+    { id: "facade", name: item.id === "bed" ? "Изголовье и царги" : item.id === "reception" ? "Лицевая отделка" : "Фасады", sum: part.facade },
+    { id: "top", name: "Столешница", sum: part.top },
+    { id: "fill", name: "Наполнение, фурнитура, детали", sum: part.fill },
+    { id: "extra", name: extraName ? extraName[0].toUpperCase() + extraName.slice(1) : "", sum: extra },
+    { id: "discount", name: `Скидка ${off * 100}% за количество`, sum: -discount },
+    { id: "delivery", name: o.lift && o.lift !== "none" ? "Доставка и подъём" : "Доставка", sum: delivery },
+    { id: "assembly", name: [o.assembly && "сборка", (o.remove || o.viz) && "услуги"].filter(Boolean).join(" и ").replace(/^./, s => s.toUpperCase()), sum: assembly }
+  ].filter(l => l.sum !== 0);
+  // Держим 4-7 понятных строк: мелкие соседние объединяем
+  const merge = (a, b, name) => {
+    const x = lines.find(l => l.id === a), y = lines.find(l => l.id === b);
+    if (x && y) { x.name = name; x.sum += y.sum; lines = lines.filter(l => l !== y); }
+  };
+  if (lines.length > 4) merge("work", "body", item.id === "bed" ? "Основание и работа" : "Корпус и работа");
+  if (lines.length > 7) merge("delivery", "assembly", "Доставка, сборка, услуги");
+
+  const total = lines.reduce((a, l) => a + l.sum, 0), step = CONFIG.roundTo;
+  const lo = Math.max(step, Math.round(total * (1 - CONFIG.rangeSpread) / step) * step);
+  const hi = Math.max(lo + step, Math.round(total * (1 + CONFIG.rangeSpread) / step) * step);
+  return { lo, hi, total, lines };
+}
+
+// Выбор опции. Та же функция считает прибавки, поэтому показанная сумма всегда равна реальной
+function withOption(state, id, value) {
+  const o = { ...state.o, [id]: value };
+  for (const other of OPT[id].resets || []) delete o[other];
+  const next = { ...state, o };
+  // Значение по умолчанию не храним: число дверей и ящиков дальше само следует за шириной
+  if (normalize({ ...state, o: { ...o, [id]: undefined } }).def[id] === value) delete o[id];
+  return next;
+}
+
+const plural = (n, [one, few, many]) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`;
+// Короткое название выбранного. Пустая строка - говорить не о чем
+function shortOf(c, opt) {
+  const v = c.o[opt.id];
+  if (v === undefined) return "";
+  if (opt.type === "count") return v || c.def[opt.id] ? plural(v, opt.words) : "";
+  if (opt.type === "toggle") return v ? opt.short || "" : opt.shortOff || "";
+  const pick = choicesOf(c.item, opt).find(x => x.id === v);
+  return pick.short || pick.name;
+}
+const changed = (c, opt) => c.o[opt.id] !== undefined && c.o[opt.id] !== c.def[opt.id];
+
 /* ---------- Утилиты ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const money = (n, space = "\u00A0") => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, space);
+const signed = n => `${n < 0 ? "-" : "+"}${money(Math.abs(n))}\u00A0₸`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DIMS = [["w", "Ширина"], ["h", "Высота"], ["d", "Глубина"]];
 
-/* ---------- Состояние ---------- */
-const state = {
-  category: CONFIG.items[0],
-  item: CONFIG.items[0].list[0],
-  size: { w: 0, h: 0, d: 0 },
-  material: CONFIG.materials[0],
-  hardware: CONFIG.hardware[0],
-  city: CONFIG.cities.find(c => c.name === CONFIG.cityDefault) || CONFIG.cities[0]
-};
-const dimLabel = key => (state.item.labels && state.item.labels[key]) || DIMS.find(d => d[0] === key)[1];
-// Доводчики не удорожают изделие, на которое их не ставят
-const activeHardware = () => state.item.noSoftClose ? CONFIG.hardware[0] : state.hardware;
+/* ---------- Состояние страницы ---------- */
+let category = CONFIG.items[0];
+let state = { item: category.list[0].id, size: {}, city: cityByName(CONFIG.cityDefault).name, o: {} };
+let ctx = normalize(state);
+const openSections = new Set();
+let moreOpen = false;
 
-/* ---------- Расчёт ---------- */
-function calcRange() {
-  const { base, front, top, side } = state.item.price;
-  const w = state.size.w / 100, h = state.size.h / 100, d = state.size.d / 100;
-  const price = (base + front * w * h + top * w * d + side * h * d)
-    * state.material.k * activeHardware().k * state.city.k;
-  const step = CONFIG.roundTo;
-  const lo = Math.max(step, Math.round(price * (1 - CONFIG.rangeSpread) / step) * step);
-  const hi = Math.max(lo + step, Math.round(price * (1 + CONFIG.rangeSpread) / step) * step);
-  return { lo, hi };
-}
+const dimLabel = key => (ctx.item.labels && ctx.item.labels[key]) || DIMS.find(d => d[0] === key)[1];
+const dimsShown = () => DIMS.map(d => d[0]).filter(k => !(k === "h" && ctx.item.hideH && ctx.item.hideH(ctx)));
 const rangeText = (r, space) => `${money(r.lo, space)} - ${money(r.hi, space)}${space || "\u00A0"}₸`;
+const itemTitle = () => ctx.item.name + (ctx.o.type ? `, ${shortOf(ctx, OPT.type).toLowerCase()}` : "");
+const materialTitle = () => shortOf(ctx, OPT[ctx.item.material]);
+// Опции из раздела "Уточнить цену", которые сейчас видны
+const detailOptions = section => CONFIG.options.filter(o => ctx.o[o.id] !== undefined && sectionOf(ctx.item, o) !== "quick" && (!section || o.section === section));
 
 /* ---------- WhatsApp ---------- */
 // Убираем половинки эмодзи: на них encodeURIComponent падает с ошибкой
 const safeText = s => Array.from(s).filter(c => !(c.length === 1 && /[\uD800-\uDFFF]/.test(c))).join("");
 const waLink = text => `https://wa.me/${String(CONFIG.whatsappPhone).replace(/\D/g, "")}?text=${encodeURIComponent(safeText(text))}`;
 
+/* Русская буква в ссылке занимает 6 символов, поэтому длинное сообщение сокращаем по шагам:
+   короткое приветствие, затем меньше уточнений и короче комментарий.
+   Изделие, размеры, материал и цена остаются всегда. */
 function buildMessage() {
-  const s = state.size;
-  const name = $("name").value.replace(/\s+/g, " ").trim();
-  const comment = $("comment").value.replace(/\n{2,}/g, "\n").trim();
-  const lines = [
-    "Здравствуйте! Хочу заказать мебель, посчитал(а) ориентир на сайте.",
-    "",
-    `Изделие: ${state.item.name} (${state.category.name.toLowerCase()})`,
-    ...DIMS.map(([k]) => `${dimLabel(k)}: ${s[k]} см`),
-    `Материал: ${state.material.name}`
-  ];
-  if (!state.item.noSoftClose) lines.push(`Фурнитура: ${state.hardware.name}`);
-  lines.push(`Город: ${state.city.name}`, "", `Ориентир цены: ${rangeText(calcRange(), " ")}`);
-  if (name || comment) lines.push("");
-  if (name) lines.push(`Имя: ${name}`);
-  if (comment) lines.push(`Комментарий: ${comment}`);
-  return lines.join("\n");
+  const s = ctx.size, dims = dimsShown();
+  const name = safeText($("name").value).replace(/\s+/g, " ").trim();
+  const comment = Array.from(safeText($("comment").value).replace(/\r/g, "").replace(/\n{2,}/g, "\n").trim());
+  const extras = [OPT.shape, OPT.upper].filter(o => changed(ctx, o)).map(o => o.id === "shape" ? `форма: ${shortOf(ctx, o)}` : shortOf(ctx, o))
+    .concat(detailOptions().filter(o => changed(ctx, o) || (o.id === "floors")).map(o => shortOf(ctx, o))).filter(Boolean);
+  const range = rangeText(calc(state), " ");
+
+  const make = (compact, count, length) => {
+    const cut = extras.length - count, lines = compact
+      ? ["Здравствуйте! Расчёт с сайта:", `${itemTitle()}, ${dims.map(k => s[k]).join(" x ")} см`]
+      : ["Здравствуйте! Хочу заказать мебель, посчитал(а) ориентир на сайте.", "",
+         `Изделие: ${itemTitle()} (${category.name.toLowerCase()})`, ...dims.map(k => `${dimLabel(k)}: ${s[k]} см`)];
+    lines.push(`Материал: ${materialTitle()}`);
+    if (count) lines.push(`Уточнения: ${extras.slice(0, count).join(", ")}${cut ? ` и ещё ${cut}` : ""}`);
+    lines.push(`Город: ${ctx.city.name}`);
+    if (!compact) lines.push("");
+    lines.push(`Ориентир цены: ${range}`);
+    if (!compact && (name || comment.length)) lines.push("");
+    if (name) lines.push(`Имя: ${name}`);
+    if (length) lines.push(`Комментарий: ${comment.slice(0, length).join("")}${length < comment.length ? "..." : ""}`);
+    return lines.join("\n");
+  };
+  const fits = text => encodeURIComponent(text).length <= CONFIG.messageLimit;
+  const done = (text, cut) => ({ text, cut });
+
+  for (const compact of [false, true]) {
+    const text = make(compact, extras.length, comment.length);
+    if (fits(text)) return done(text, false);
+  }
+  for (const keep of [60, 20, 0]) {
+    const least = Math.min(keep, comment.length);
+    for (let count = extras.length; count >= 0; count--) {
+      if (!fits(make(true, count, least))) continue;
+      let length = least;
+      while (length < comment.length && fits(make(true, count, length + 1))) length++;
+      return done(make(true, count, length), true);
+    }
+  }
+  return done(make(true, 0, 0), true);
 }
-const updateLink = () => { $("sendWa").href = waLink(buildMessage()); };
+function updateLink() {
+  const { text, cut } = buildMessage();
+  $("sendWa").href = waLink(text);
+  $("cutNote").hidden = !cut;
+}
 
 /* ---------- Плавная смена цифр ---------- */
 const shown = { lo: 0, hi: 0 };
 let frame = 0, liveTimer = 0;
 
 function paintPrice(r) {
-  const long = r.hi >= 1000000;
+  $("price").textContent = rangeText(r);
+  // На узкой нижней плашке десятки миллионов пишем коротко
+  $("barPrice").textContent = r.hi >= 1e7 ? `${(r.lo / 1e6).toFixed(1)} - ${(r.hi / 1e6).toFixed(1)}\u00A0млн\u00A0₸`.replace(/\./g, ",") : rangeText(r);
   for (const id of ["price", "barPrice"]) {
-    $(id).textContent = rangeText(r);
-    $(id).classList.toggle("long", long);
+    $(id).classList.toggle("long", r.hi >= 1e6);
+    $(id).classList.toggle("huge", r.hi >= 1e7);
   }
 }
 function animatePrice(target, instant) {
@@ -605,7 +1131,7 @@ function animatePrice(target, instant) {
   clearTimeout(liveTimer);
   liveTimer = setTimeout(() => { $("priceLive").textContent = `Ориентир цены: ${rangeText(target)}`; }, 700);
 
-  const finish = () => { Object.assign(shown, target); paintPrice(target); };
+  const finish = () => { shown.lo = target.lo; shown.hi = target.hi; paintPrice(target); };
   if (instant || reduceMotion.matches || document.hidden) return finish();
 
   const from = { ...shown }, start = performance.now(), duration = 480;
@@ -619,19 +1145,6 @@ function animatePrice(target, instant) {
     frame = requestAnimationFrame(tick);
   };
   frame = requestAnimationFrame(tick);
-}
-
-/* ---------- Обновление итога ---------- */
-function update(instant) {
-  const s = state.size;
-  animatePrice(calcRange(), instant === true);
-  const tags = [state.item.name, `${s.w} × ${s.h} × ${s.d} см`, state.material.name];
-  if (!state.item.noSoftClose) tags.push(state.hardware.name);
-  tags.push(state.city.name);
-  $("tags").innerHTML = tags.map(t => `<span>${esc(t)}</span>`).join("");
-  $("cityNote").hidden = !state.city.note;
-  $("cityNote").textContent = state.city.note || "";
-  updateLink();
 }
 
 /* ---------- Группы выбора (настоящие radio: работают с клавиатуры) ---------- */
@@ -651,15 +1164,163 @@ function radioGroup(id, options, selected, inner, onPick) {
 }
 const plain = o => `<span>${esc(o.name)}</span>`;
 
-function renderItems() {
-  radioGroup("items", state.category.list, state.item,
-    o => `${icon(o.icon)}<span>${esc(o.name)}</span>`, setItem);
+/* ---------- Опции: разметка ---------- */
+const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+function optionHtml(opt) {
+  const ui = opt.ui || "rows", hint = opt.hint ? `<small>${esc(opt.hint)}</small>` : "";
+  if (opt.type === "toggle") return `
+    <label class="opt line-row toggle" data-opt="${opt.id}">
+      <input type="checkbox" role="switch"><span class="txt"><b>${esc(opt.name)}</b>${hint}<em class="delta"></em></span><i class="switch" aria-hidden="true"></i>
+    </label>`;
+  if (opt.type === "count") return `
+    <div class="line-row" data-opt="${opt.id}" role="group" aria-label="${esc(opt.name)}">
+      <span class="txt"><b>${esc(opt.name)}</b>${hint}<em class="delta"></em></span>
+      <span class="count"><button class="tap" type="button" data-step="-1" aria-label="${esc(opt.name)}: меньше">-</button><output aria-live="polite"></output><button class="tap" type="button" data-step="1" aria-label="${esc(opt.name)}: больше">+</button></span>
+    </div>`;
+
+  const radio = (c, cls, inner) => `<label class="opt tap ${cls}" data-choice="${c.id}"><input type="radio" name="o-${opt.id}" value="${c.id}">${inner}</label>`;
+  const list = choicesOf(ctx.item, opt);
+  let body;
+  if (ui === "seg") body = `<div class="seg" style="--n:${list.length}">${list.map(c => radio(c, "", `<span>${esc(c.name)}<em class="delta"></em></span>`)).join("")}</div>`;
+  else if (ui === "mats") {
+    const card = c => radio(c, "", `<span class="swatch" style="background:${esc(c.swatch)}"></span><span class="txt"><b>${esc(c.name)}</b><small>${esc(c.text)}</small><em class="delta"></em></span>`);
+    const rest = list.filter(c => !c.main);
+    body = `<div class="mats">${list.filter(c => c.main).map(card).join("")}</div>`;
+    if (rest.length > 1) body += `
+      <button class="more-btn tap" type="button" aria-expanded="false" aria-controls="more-${opt.id}">Ещё варианты: ${rest.length}${CHEVRON}</button>
+      <div class="mats more" id="more-${opt.id}" hidden>${rest.map(card).join("")}</div>`;
+    else body = `<div class="mats">${list.map(card).join("")}</div>`;
+  } else body = `<div class="rows">${list.map(c => radio(c, "row", `<span class="txt"><b>${esc(c.name)}</b>${c.text ? `<small>${esc(c.text)}</small>` : ""}</span><em class="delta"></em>`)).join("")}</div>`;
+  return `<fieldset class="${opt.id === ctx.item.material || opt.section === "quick" ? "group" : "ctl"}" data-opt="${opt.id}"><legend>${esc(opt.name)}</legend>${opt.hint ? `<p class="note">${esc(opt.hint)}</p>` : ""}${body}<p class="note pick-note" hidden></p></fieldset>`;
 }
+
+function renderOptions() {
+  const mine = CONFIG.options.filter(o => hasOption(ctx.item, o));
+  const quick = mine.filter(o => sectionOf(ctx.item, o) === "quick");
+  $("quickTop").innerHTML = quick.filter(o => o.id !== ctx.item.material)
+    .map(o => o.type === "toggle" ? `<div class="group card single">${optionHtml(o)}</div>` : optionHtml(o)).join("");
+  $("quickMaterial").innerHTML = optionHtml(OPT[ctx.item.material]);
+  $("sections").innerHTML = CONFIG.sections.map(sec => {
+    const list = mine.filter(o => sectionOf(ctx.item, o) === sec.id);
+    if (!list.length) return "";
+    const open = openSections.has(sec.id);
+    return `<section class="card acc${open ? " open" : ""}" data-section="${sec.id}">
+      <h4><button type="button" class="acc-head" aria-expanded="${open}" aria-controls="acc-${sec.id}">
+        <span class="txt"><b>${esc(sec.name)}</b><small class="sum"></small></span><em class="delta"></em>${CHEVRON}
+      </button></h4>
+      <div class="acc-body" id="acc-${sec.id}"><div class="acc-in"><div class="acc-pad">${list.map(optionHtml).join("")}${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ""}</div></div></div>
+    </section>`;
+  }).join("");
+}
+
+/* ---------- Опции: что выбрано и сколько это добавляет ---------- */
+function refreshOptions() {
+  const now = calc(state).total;
+  const totalWith = (id, v) => calc(withOption(state, id, v)).total;
+  const paint = (el, n, zero, suffix = "") => { el.textContent = n ? signed(n) + suffix : zero; el.classList.toggle("zero", !n); };
+
+  document.querySelectorAll("[data-opt]").forEach(box => {
+    const opt = OPT[box.dataset.opt], v = ctx.o[opt.id];
+    box.hidden = v === undefined;
+    if (box.hidden) return;
+
+    if (opt.type === "toggle") {
+      box.querySelector("input").checked = v;
+      box.classList.toggle("on", v);
+      paint(box.querySelector(".delta"), totalWith(opt.id, true) - totalWith(opt.id, false), "без доплаты");
+    } else if (opt.type === "count") {
+      const r = ctx.range[opt.id], [minus, plus] = box.querySelectorAll("button");
+      box.querySelector("output").textContent = v;
+      minus.setAttribute("aria-disabled", v <= r.min);
+      plus.setAttribute("aria-disabled", v >= r.max);
+      const up = v < r.max ? totalWith(opt.id, v + 1) - now : v > r.min ? now - totalWith(opt.id, v - 1) : 0;
+      paint(box.querySelector(".delta"), up, "", " за 1 шт.");
+    } else {
+      const list = choicesOf(ctx.item, opt), base = totalWith(opt.id, ctx.def[opt.id]);
+      box.querySelectorAll("[data-choice]").forEach(el => {
+        const c = list.find(x => x.id === el.dataset.choice), on = c.id === v;
+        el.classList.toggle("on", on);
+        el.querySelector("input").checked = on;
+        const n = totalWith(opt.id, c.id) - base, pct = c.k && opt.section !== "quick" ? `+${Math.round((c.k - 1) * 100)}%, ` : "";
+        const far = opt.id === "delivery" && ctx.city.far && c.id === "city";
+        const zero = far ? "посчитаем отдельно" : c.id === ctx.def[opt.id] ? "в цене" : "без доплаты";
+        paint(el.querySelector(".delta"), n, zero);
+        if (n) el.querySelector(".delta").textContent = pct + signed(n);
+      });
+      const seg = box.querySelector(".seg");
+      if (seg) seg.style.setProperty("--i", list.findIndex(x => x.id === v));
+      const notes = (ctx.item.note && ctx.item.note[opt.id]) || opt.note || {}, note = box.querySelector(".pick-note");
+      note.hidden = !notes[v];
+      note.textContent = notes[v] || "";
+      const more = box.querySelector(".more");
+      if (more) {
+        const inside = !!more.querySelector(".on"), open = moreOpen || inside, btn = box.querySelector(".more-btn");
+        more.hidden = !open;
+        btn.hidden = inside;
+        btn.setAttribute("aria-expanded", open);
+        btn.classList.toggle("open", open);
+      }
+    }
+  });
+
+  document.querySelectorAll("[data-section]").forEach(box => {
+    const id = box.dataset.section, list = detailOptions(id);
+    box.hidden = !list.length;
+    if (!list.length) return;
+    // Стандарт раздела; у раздела с доставкой точка отсчёта - самовывоз без сборки, одна штука
+    const o = { ...state.o };
+    CONFIG.options.filter(x => x.section === id && x.id !== ctx.item.material).forEach(x => delete o[x.id]);
+    if (id === "order") Object.assign(o, { delivery: "pickup", assembly: false });
+    paint(box.querySelector(".acc-head .delta"), now - calc({ ...state, o }).total, "");
+    const moved = list.some(x => changed(ctx, x));
+    const parts = list.filter(x => x.always || changed(ctx, x)).map(x => shortOf(ctx, x)).filter(Boolean);
+    const text = (moved || id === "order" || id === "top" ? parts : ["стандарт", ...parts]).join(", ");
+    box.querySelector(".sum").textContent = text ? text[0].toUpperCase() + text.slice(1) : "Стандарт";
+  });
+  $("reset").hidden = !detailOptions().some(x => changed(ctx, x));
+  $("qtyNote").hidden = ctx.o.qty < 2;
+  $("qtyNote").textContent = `Прибавки показаны на весь заказ: ${ctx.o.qty} шт.`;
+}
+
+/* ---------- Обновление итога ---------- */
+function update(instant) {
+  ctx = normalize(state);
+  const r = calc(state), s = ctx.size;
+  animatePrice(r, instant === true);
+  refreshOptions();
+
+  $("sizes").querySelector('[data-dim="h"]').hidden = !dimsShown().includes("h");
+  const extra = detailOptions().filter(o => changed(ctx, o) && o.id !== "qty").length;
+  const tags = [itemTitle(), `${dimsShown().map(k => s[k]).join(" × ")} см`, materialTitle()];
+  if (changed(ctx, OPT.shape)) tags.push(shortOf(ctx, OPT.shape));
+  if (changed(ctx, OPT.upper)) tags.push(OPT.upper.shortOff);
+  tags.push(ctx.city.name);
+  if (ctx.o.qty > 1) tags.push(`${ctx.o.qty} шт.`);
+  if (extra) tags.push(`+ ${plural(extra, ["уточнение", "уточнения", "уточнений"])}`);
+  $("tags").innerHTML = tags.map(t => `<span>${esc(t)}</span>`).join("");
+
+  $("lines").innerHTML = r.lines.map(l => `<li><span>${esc(l.name)}</span><b>${l.sum < 0 ? "-" : ""}${money(Math.abs(l.sum))}&nbsp;₸</b></li>`).join("")
+    + `<li class="total"><span>Середина вилки</span><b>${money(r.total)}&nbsp;₸</b></li>`;
+
+  $("cityNote").hidden = !ctx.city.note;
+  $("cityNote").textContent = ctx.city.note || "";
+  updateLink();
+}
+const setOption = (id, value) => { state = withOption(state, id, value); update(); };
+
+function renderItems() {
+  radioGroup("items", category.list, itemById(state.item), o => `${icon(o.icon)}<span>${esc(o.name)}</span>`, item => setItem(item));
+}
+// Новое изделие: свои значения по умолчанию, а город, срок и доставка остаются
 function setItem(item, instant) {
-  state.item = item;
+  const o = {};
+  for (const opt of CONFIG.options) if (opt.common && state.o[opt.id] !== undefined) o[opt.id] = state.o[opt.id];
+  state = { item: item.id, city: state.city, o, size: { w: item.w[0], h: item.h[0], d: item.d[0] } };
+  ctx = normalize(state);
+  moreOpen = false;
   for (const [k] of DIMS) {
-    const [def, min, max] = item[k];
-    state.size[k] = def;
+    const [, min, max] = item[k];
     $(`${k}Label`).textContent = dimLabel(k);
     $(`${k}Hint`).textContent = `от ${min} до ${max} см`;
     const range = $(`${k}Range`);
@@ -667,25 +1328,28 @@ function setItem(item, instant) {
     range.setAttribute("aria-label", dimLabel(k) + ", см");
     showSize(k);
   }
-  const off = item.noSoftClose || "";
-  $("hardware").classList.toggle("off", !!off);
-  $("hardware").querySelectorAll("input").forEach(i => { i.disabled = !!off; });
-  $("hardwareNote").hidden = !off;
-  $("hardwareNote").textContent = off;
+  $("sizeNote").hidden = !item.sizeNote;
+  $("sizeNote").textContent = item.sizeNote || "";
+  renderOptions();
   update(instant);
 }
 
 /* ---------- Размеры: ползунок и поле всегда показывают одно значение ---------- */
 function showSize(k, skipInput) {
-  const v = state.size[k], [, min, max] = state.item[k], range = $(`${k}Range`);
+  const v = state.size[k], [, min, max] = itemById(state.item)[k], range = $(`${k}Range`);
   range.value = v;
   range.style.setProperty("--p", `${(v - min) / (max - min) * 100}%`);
   if (!skipInput) $(`${k}Num`).value = v;
   $(`${k}Hint`).classList.remove("bad");
 }
+function setSize(k, v, skipInput) {
+  state = { ...state, size: { ...state.size, [k]: v } };
+  showSize(k, skipInput);
+  update();
+}
 function renderSizes() {
   $("sizes").innerHTML = DIMS.map(([k]) => `
-    <div class="size">
+    <div class="size" data-dim="${k}">
       <div class="size-head">
         <label for="${k}Num"><span id="${k}Label"></span><small id="${k}Hint"></small></label>
         <label class="num"><input id="${k}Num" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" aria-describedby="${k}Hint">см</label>
@@ -695,33 +1359,57 @@ function renderSizes() {
 
   for (const [k] of DIMS) {
     const num = $(`${k}Num`);
-    $(`${k}Range`).addEventListener("input", e => {
-      state.size[k] = Number(e.target.value);
-      showSize(k);
-      update();
-    });
+    $(`${k}Range`).addEventListener("input", e => setSize(k, Number(e.target.value)));
     // Пока человек печатает, поле не трогаем: "2" на пути к "240" - не ошибка
     num.addEventListener("input", () => {
       num.value = num.value.replace(/\D/g, "");
-      const [, min, max] = state.item[k], v = Number(num.value);
-      if (num.value && v >= min && v <= max) {
-        state.size[k] = v;
-        showSize(k, true);
-        update();
-      } else {
-        $(`${k}Hint`).classList.add("bad");
-      }
+      const [, min, max] = ctx.item[k], v = Number(num.value);
+      if (num.value && v >= min && v <= max) setSize(k, v, true);
+      else $(`${k}Hint`).classList.add("bad");
     });
     num.addEventListener("focus", () => num.select());
     // Вышел из поля: пустое возвращаем, лишнее прижимаем к границе
     num.addEventListener("blur", () => {
-      const [, min, max] = state.item[k];
-      if (num.value) state.size[k] = clamp(Number(num.value), min, max);
-      showSize(k);
-      update();
+      const [, min, max] = ctx.item[k];
+      setSize(k, num.value ? clamp(Number(num.value), min, max) : state.size[k]);
     });
     num.addEventListener("keydown", e => { if (e.key === "Enter") num.blur(); });
   }
+}
+
+/* ---------- Нажатия на опции, разделы и сброс ---------- */
+function initOptions() {
+  const params = $("params");
+  params.addEventListener("change", e => {
+    const box = e.target.closest("[data-opt]");
+    if (!box) return;
+    setOption(box.dataset.opt, e.target.type === "checkbox" ? e.target.checked : e.target.value);
+  });
+  params.addEventListener("click", e => {
+    const step = e.target.closest("[data-step]");
+    if (step) {
+      const id = step.closest("[data-opt]").dataset.opt, r = ctx.range[id];
+      const v = clamp(ctx.o[id] + Number(step.dataset.step), r.min, r.max);
+      if (v !== ctx.o[id]) setOption(id, v);
+      return;
+    }
+    if (e.target.closest(".more-btn")) { moreOpen = !moreOpen; refreshOptions(); return; }
+    const head = e.target.closest(".acc-head");
+    if (head) {
+      const box = head.closest(".acc"), open = box.classList.toggle("open");
+      head.setAttribute("aria-expanded", open);
+      openSections[open ? "add" : "delete"](box.dataset.section);
+    }
+  });
+  $("reset").addEventListener("click", () => {
+    const o = {};
+    for (const opt of CONFIG.options) if (sectionOf(ctx.item, opt) === "quick" && state.o[opt.id] !== undefined) o[opt.id] = state.o[opt.id];
+    state = { ...state, o };
+    update();
+    $("refineTitle").focus({ preventScroll: true });
+  });
+  // На широком экране разбивка сразу открыта: это главное, что отличает расчёт
+  $("breakdown").open = window.matchMedia("(min-width: 960px)").matches;
 }
 
 /* ---------- Статичные блоки из CONFIG ---------- */
@@ -791,19 +1479,15 @@ function initScroll() {
 /* ---------- Старт ---------- */
 renderStatic();
 renderSizes();
-radioGroup("categories", CONFIG.items, state.category, plain, category => {
-  state.category = category;
-  state.item = category.list[0];
+initOptions();
+radioGroup("categories", CONFIG.items, category, plain, picked => {
+  category = picked;
+  setItem(category.list[0]);
   renderItems();
-  setItem(state.item);
 });
-radioGroup("materials", CONFIG.materials, state.material,
-  o => `<span class="swatch" style="background:${esc(o.swatch)}"></span><span><b>${esc(o.name)}</b><small>${esc(o.text)}</small></span>`,
-  o => { state.material = o; update(); });
-radioGroup("hardware", CONFIG.hardware, state.hardware, plain, o => { state.hardware = o; update(); });
-radioGroup("cities", CONFIG.cities, state.city, plain, o => { state.city = o; update(); });
+radioGroup("cities", CONFIG.cities, cityByName(state.city), plain, city => { state = { ...state, city: city.name }; update(); });
 renderItems();
-setItem(state.item, true);
+setItem(itemById(state.item), true);
 $("name").addEventListener("input", updateLink);
 $("comment").addEventListener("input", updateLink);
 initScroll();
