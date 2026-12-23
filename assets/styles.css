@@ -121,12 +121,7 @@ section { padding-block: clamp(88px, 11vw, 156px); }
 .nav.on-dark { background: rgba(22, 22, 23, .74); color: var(--paper); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08); }
 .nav.menu-open { background: rgba(251, 251, 253, .98); color: var(--ink); }
 .nav-in { height: var(--nav-h); display: flex; align-items: center; gap: 28px; }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
-.brand-mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; transition: background-color .5s var(--ease), color .5s var(--ease); }
-.nav.on-dark .brand-mark { background: var(--paper); color: var(--ink); }
-.nav.menu-open .brand-mark { background: var(--ink); color: #fff; }
-.brand-sub { font-weight: 400; color: var(--ink-2); font-size: 14px; transition: color .5s; }
-.nav.on-dark .brand-sub { color: var(--ash); }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
 .nav-links { display: flex; gap: 28px; font-size: 14px; }
 .nav-links a { opacity: .78; transition: opacity .25s; padding: 6px 0; position: relative; }
 .nav-links a:hover, .nav-links a.is-current { opacity: 1; }
@@ -138,7 +133,7 @@ section { padding-block: clamp(88px, 11vw, 156px); }
 .progress i { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 .nav.on-dark .progress i { background: var(--accent-d); }
 
-.burger { display: none; width: 40px; height: 40px; margin-right: -8px; border-radius: 10px; position: relative; }
+.burger { flex: none; display: none; width: 40px; height: 40px; margin-right: -8px; border-radius: 10px; position: relative; }
 .burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .5s var(--ease); }
 .burger span:first-child { transform: translateY(-4px); }
 .burger span:last-child { transform: translateY(4px); }
@@ -157,9 +152,17 @@ section { padding-block: clamp(88px, 11vw, 156px); }
 .nav.menu-open .menu-in a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 40ms + 60ms); }
 
 @media (max-width: 860px) {
-  .nav-links, .brand-sub { display: none; }
+  .nav-links { display: none; }
   .burger { display: block; }
   .nav-in { gap: 10px; }
+  .brand { font-size: 15px; }
+}
+@media (max-width: 374px) {
+  .nav-in { gap: 8px; }
+  .brand { font-size: 14px; }
+}
+@media (max-width: 340px) {
+  .nav-in > .btn { display: none; }
 }
 
 /* ---------- Phone mockup ---------- */
